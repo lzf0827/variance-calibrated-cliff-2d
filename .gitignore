@@ -14,3 +14,7 @@ cache/
 *.blg
 *.out
 paper/
+/physchem_delta/chembl_temporal_cache/raw/
+/physchem_delta/chembl_temporal_cache/*.partial
+/physchem_delta/feature_cache_chembl_temporal/
+/refine-logs/chembl_temporal_results/

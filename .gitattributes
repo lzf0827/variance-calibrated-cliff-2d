@@ -1,0 +1,2 @@
+/physchem_delta/chembl_temporal_cache/*.csv -text whitespace=cr-at-eol
+/physchem_delta/data_cache/*.csv -text

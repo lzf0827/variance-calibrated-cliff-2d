@@ -1,65 +1,51 @@
 # Variance-Calibrated Cross-Paradigm 2D Modeling for Activity Cliff Prediction
 
-Official reference implementation and reproducible benchmark summary tables for variance-calibrated pure-2D activity cliff prediction across all 30 MoleculeACE benchmark targets.
+This repository benchmarks 2D molecular models and split-matched ensemble weights on 30 MoleculeACE datasets, 10 strict Bemis-Murcko scaffold holdouts, and 10 independent ChEMBL 37 temporal datasets.
 
-## Overview
+## Install and verify
 
-Activity cliffs (pairs of structurally similar compounds with steep potency disparities) pose a fundamental challenge for quantitative structure-activity relationship (QSAR) modeling. This repository implements:
-
-1. **Pure-2D Cross-Paradigm Fusion**: Combines a composite positive-semidefinite multi-kernel SVR (`K_Multi_SVR`: 0.70 ECFP4 Tanimoto + 0.15 MACCS Tanimoto + 0.15 Desc2D RBF) with an antisymmetric pairwise potency-difference network (`Y_A2_2D` / zero-initialized 2D-LFER conditioning `Y_FiLM_2DLFER`) on all 30 MoleculeACE targets (48,714 compounds, 5 random seeds).
-2. **Leak-Free, Split-Matched Variance Calibration**: Analytical 3-fold nested out-of-fold Bates-Granger calibration (`OptW` for stratified splits; Murcko `GroupKFold` `GroupOptW` for strict zero-overlap scaffold holdouts) and zero-parameter sample-size shrinkage (`PriorN`), automatically shifting weight toward `K_Multi_SVR` under $n < 1000$ or far out-of-distribution scaffold shifts ($s_{\max} < 0.50$).
-3. **Counterfactual Dissection of Ligand-Only Failure Modes**: Controlled 10-target diagnostic ablations isolating why vacuum ETKDG 3D conformers, as-provided SMILES `AIMNet2` charges, reused-validation gating, out-of-fold residual stacking (`KR_*`), and GINE + cross-attention smoothing degrade ligand-only activity cliff resolution.
-
-## Repository Structure
-
-```text
-variance-calibrated-cliff-2d/
-├── physchem_delta/               # Core featurization, models, anti-leakage tests, evaluation runners
-│   ├── data.py                   # MoleculeACE loaders & Murcko scaffold splits
-│   ├── featurize.py              # Chiral ECFP4, MACCS, Desc2D, radius-1 2D-LFER & optional 3D/QM features
-│   ├── models.py                 # PSD K_Multi_SVR, Y_A2_2D, Y_FiLM_2DLFER, GINE+Attn, Bates-Granger OOF
-│   ├── run_jcim_30targets.py     # 30-target main evaluation runner & pure-2D cache equivalence check
-│   ├── eval_jcim_step_a.py       # Nested OOF OptW & PriorN benchmark
-│   ├── eval_scaffold_robustness.py # 10-target strict zero-overlap Murcko scaffold splits
-│   ├── eval_opt13_modular.py     # Gated 3D/QM & GINE+CrossAttn counterfactual ablations
-│   ├── eval_path_a_modular.py    # OOF kernel-residual stacking vs y-space controls
-│   └── tests_leakage.py          # 5/5 automated anti-leakage & determinism contract tests
-└── refine-logs/                  # Verified summary CSVs across 30-target, scaffold, and 10-target suites
-```
-
-## Quick Start
+Run the commands from the repository root with Python 3.11.
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python physchem_delta/tests_leakage.py
+python physchem_delta/tests_temporal_leakage.py
 ```
 
-### Running the Benchmarks
+Both scripts can run offline from a fresh clone after dependency installation. The first checks split isolation and model determinism on three bundled MoleculeACE datasets. The second checks the frozen ChEMBL datasets, chronological folds, and prediction invariance after test-label permutation. Two additional checks run when the original ChEMBL response cache is present under `physchem_delta/chembl_temporal_cache/raw/`. They verify the raw page digests and repeat the historical curation audit. The original benchmark used RDKit 2026.09.2 and PyTorch 2.11.0. Use the same RDKit version for exact canonical SMILES checks.
+
+## MoleculeACE and scaffold benchmarks
 
 ```bash
-# 1. Base 30-target composite multi-kernel & pairwise 2D benchmark
-python physchem_delta/run_jcim_30targets.py
-
-# 2. Leak-free 3-fold nested OOF Bates-Granger calibration (OptW & PriorN)
-python physchem_delta/eval_jcim_step_a.py
-
-# 3. Strict zero-overlap Bemis-Murcko scaffold split evaluation (GroupOptW)
-python physchem_delta/eval_scaffold_robustness.py
+python -m physchem_delta moleculeace
+python -m physchem_delta moleculeace-calibration
+python -m physchem_delta scaffold
 ```
 
-## Citation
+The first command runs the 30-dataset benchmark with seeds 42 to 46. The second evaluates the nested out-of-fold OptW and PriorN calibration. The scaffold command evaluates 10 datasets with seeds 42 and 43 and checks for zero scaffold overlap between train and test.
 
-If you find this codebase or benchmark results useful in your research, please cite:
+The loader downloads the official MoleculeACE CSVs as needed from the pinned upstream revision. The [MoleculeACE and scaffold split manifest](results/moleculeace_split_manifest.json) records source digests and split sizes for all 30 datasets and the exact held-out rows for both scaffold seeds. The published summary tables are in [refine-logs](refine-logs/).
 
-```bibtex
-@article{variance_calibrated_cliff_2d,
-  title={Variance-Calibrated Cross-Paradigm 2D Modeling for Activity Cliff Prediction: When Split-Matched Ensembling Outperforms Ligand-Only 3D, Quantum, and Graph Neural Architectures},
-  author={Li, Zhuofan},
-  note={Manuscript under review; citation details will be updated upon publication},
-  year={2026}
-}
+## ChEMBL 37 temporal benchmark
+
+The frozen split trains on publications through 2020 and tests on molecules first reported from 2021 through 2025. The [temporal manifest](physchem_delta/chembl_temporal_cache/manifest.json) records target selection, CSV digests, and the fold-year pChEMBL adjustments used for TimeOptW. The 10 curated CSVs retain the explicit train and test assignments. The evaluator uses these files offline and runs seeds 42, 43, and 44.
+
+```bash
+# Run one target.
+python physchem_delta/eval_chembl_temporal.py --target CHEMBL284_IC50
+
+# Run all 10 targets and regenerate the summary from the resulting checkpoints.
+python physchem_delta/eval_chembl_temporal.py
+```
+
+Preserved [benchmark summaries](results/chembl_temporal_results/) include the per-target metrics, cross-target statistics, and benchmark report. The evaluator writes new checkpoints and tables to `refine-logs/chembl_temporal_results/`.
+
+To repeat curation from source responses, run the following in a separate checkout. The script uses the official ChEMBL REST API by default and checks that it serves ChEMBL 37. Set `CHEMBL_API_URL` to use another ChEMBL 37 REST endpoint, or set `CHEMBL_API_WRAPPER` to the path to a compatible Python wrapper if you have `uv` installed.
+
+```bash
+python physchem_delta/curate_chembl_temporal.py
 ```
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Repository code is released under the [MIT License](LICENSE). The curated ChEMBL data derive from [EMBL-EBI ChEMBL 37](https://www.ebi.ac.uk/chembldb/) and are distributed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). See the [MoleculeACE license](https://github.com/molML/MoleculeACE/blob/7e6de0bd2968c56589c580f2a397f01c531ede26/LICENCE) for the upstream benchmark.

@@ -1,0 +1,4849 @@
+{
+  "complete": true,
+  "chembl_release": "ChEMBL_37",
+  "chembl_release_date": "2026-05-01",
+  "chembl_api_wrapper_sha256": "b4b07a1e51e278b616a154e4bf74074fdca6dd48b6a874c7cf61337fc3342096",
+  "chembl_license": "https://www.ebi.ac.uk/chembl/",
+  "source_metadata_files": {
+    "raw/status.json": "a0e7be219079d45f2ec5bfe1f41fbe4bace24a31cb27d3cd02684debceb942e0",
+    "raw/filter_probe_CHEMBL203_IC50.json": "4570fbd86ef5d887c62a264931b14d8501456aa77d3ff0b55e42f3babad304c2",
+    "raw/target_metadata_offset_0.json": "534dbe196c8d35d471f900b81d1c01b6f50c906aa31054d0bd9679edbcccf48b",
+    "raw/status_before_new_candidates.json": "a0e7be219079d45f2ec5bfe1f41fbe4bace24a31cb27d3cd02684debceb942e0",
+    "raw/status_after_new_candidates.json": "a0e7be219079d45f2ec5bfe1f41fbe4bace24a31cb27d3cd02684debceb942e0"
+  },
+  "versions": {
+    "rdkit": "2026.09.2",
+    "numpy": "1.26.4",
+    "rapidfuzz": "3.14.5"
+  },
+  "t_cut": 2020,
+  "last_document_year": 2025,
+  "n_required_targets": 10,
+  "minimums": {
+    "n_train": 300,
+    "n_test": 80,
+    "n_test_cliff": 15,
+    "n_prosp_cliff": 10
+  },
+  "moleculeace": {
+    "source": "https://github.com/molML/MoleculeACE/tree/7e6de0bd2968c56589c580f2a397f01c531ede26/MoleculeACE",
+    "n_datasets": 30,
+    "n_unique_targets": 29,
+    "excluded_targets": [
+      "CHEMBL1862",
+      "CHEMBL1871",
+      "CHEMBL2034",
+      "CHEMBL204",
+      "CHEMBL2047",
+      "CHEMBL214",
+      "CHEMBL2147",
+      "CHEMBL218",
+      "CHEMBL219",
+      "CHEMBL228",
+      "CHEMBL231",
+      "CHEMBL233",
+      "CHEMBL234",
+      "CHEMBL235",
+      "CHEMBL236",
+      "CHEMBL237",
+      "CHEMBL238",
+      "CHEMBL239",
+      "CHEMBL244",
+      "CHEMBL262",
+      "CHEMBL264",
+      "CHEMBL2835",
+      "CHEMBL287",
+      "CHEMBL2971",
+      "CHEMBL3979",
+      "CHEMBL4005",
+      "CHEMBL4203",
+      "CHEMBL4616",
+      "CHEMBL4792"
+    ],
+    "cliff_version": "v2.0.1",
+    "cliff_source": "https://github.com/molML/MoleculeACE/blob/8ddf6cf7ee061a37c9ceee21d126fe222c751744/MoleculeACE/benchmark/cliffs.py"
+  },
+  "curation": {
+    "measurement_filters": "B exact (=), finite pChEMBL, valid SMILES and integer document year, empty data_validity_comment, potential_duplicate=0",
+    "standardization": "LargestFragmentChooser, Uncharger, canonical isomeric SMILES, InChIKey first block, >=6 heavy atoms, MolWt <=1000",
+    "document": "Earliest eligible measurement year. Ties use the lexicographically first document ID.",
+    "label": "Median pChEMBL (larger is stronger) over in-scope measurements. Drop range >1.0.",
+    "temporal_label_scope": "Train uses measurements through 2020 for both median and conflict range. Test uses 2021\u20132025 for molecules first reported in that window.",
+    "training_invariance_audit": "Compare pre-cliff training rows from the full raw cache and from records truncated at the cutoff after document-year backfills.",
+    "overlap_policy": "Keep train rows and remove any test rows with train inchikey14.",
+    "cliff": "MoleculeACE v2.0.1: absolute pChEMBL delta >1.0 and at least one similarity >=0.90. Use Tanimoto on either whole-molecule or full-molecule generic graph ECFP4 (achiral radius 2, 1024 bits), or normalized Levenshtein on canonical isomeric SMILES. Fall back to the regular Murcko scaffold if full-graph genericization fails.",
+    "cliff_mol": "Membership in any qualifying pair after curation, across both splits.",
+    "cliff_prosp": "Test membership in a qualifying test-train pair. All train flags are zero.",
+    "s_max": "Median over test molecules of their maximum chiral 2048-bit ECFP4 Tanimoto to train."
+  },
+  "candidate_order": [
+    {
+      "target_id": "CHEMBL203",
+      "endpoints": [
+        "IC50",
+        "Ki"
+      ],
+      "protein_family": "Kinase"
+    },
+    {
+      "target_id": "CHEMBL279",
+      "endpoints": [
+        "IC50"
+      ],
+      "protein_family": "Kinase"
+    },
+    {
+      "target_id": "CHEMBL251",
+      "endpoints": [
+        "Ki"
+      ],
+      "protein_family": "GPCR"
+    },
+    {
+      "target_id": "CHEMBL253",
+      "endpoints": [
+        "Ki"
+      ],
+      "protein_family": "GPCR"
+    },
+    {
+      "target_id": "CHEMBL205",
+      "endpoints": [
+        "Ki"
+      ],
+      "protein_family": "Metalloenzyme"
+    },
+    {
+      "target_id": "CHEMBL240",
+      "endpoints": [
+        "IC50"
+      ],
+      "protein_family": "Ion channel"
+    },
+    {
+      "target_id": "CHEMBL217",
+      "endpoints": [
+        "Ki"
+      ],
+      "protein_family": "GPCR"
+    },
+    {
+      "target_id": "CHEMBL2487",
+      "endpoints": [
+        "IC50"
+      ],
+      "protein_family": "Aspartyl protease"
+    },
+    {
+      "target_id": "CHEMBL220",
+      "endpoints": [
+        "IC50"
+      ],
+      "protein_family": "Hydrolase"
+    },
+    {
+      "target_id": "CHEMBL325",
+      "endpoints": [
+        "IC50"
+      ],
+      "protein_family": "Epigenetic enzyme"
+    },
+    {
+      "target_id": "CHEMBL284",
+      "endpoints": [
+        "IC50"
+      ],
+      "protein_family": "Serine protease"
+    },
+    {
+      "target_id": "CHEMBL260",
+      "endpoints": [
+        "IC50"
+      ],
+      "protein_family": "Kinase"
+    },
+    {
+      "target_id": "CHEMBL256",
+      "endpoints": [
+        "Ki"
+      ],
+      "protein_family": "GPCR"
+    },
+    {
+      "target_id": "CHEMBL206",
+      "endpoints": [
+        "IC50"
+      ],
+      "protein_family": "Nuclear receptor"
+    },
+    {
+      "target_id": "CHEMBL225",
+      "endpoints": [
+        "Ki"
+      ],
+      "protein_family": "GPCR"
+    },
+    {
+      "target_id": "CHEMBL3105",
+      "endpoints": [
+        "IC50"
+      ],
+      "protein_family": "ADP-ribosyltransferase"
+    },
+    {
+      "target_id": "CHEMBL1824",
+      "endpoints": [
+        "IC50"
+      ],
+      "protein_family": "Kinase"
+    },
+    {
+      "target_id": "CHEMBL222",
+      "endpoints": [
+        "Ki"
+      ],
+      "protein_family": "Transporter"
+    },
+    {
+      "target_id": "CHEMBL340",
+      "endpoints": [
+        "IC50"
+      ],
+      "protein_family": "Oxidoreductase"
+    },
+    {
+      "target_id": "CHEMBL5145",
+      "endpoints": [
+        "IC50"
+      ],
+      "protein_family": "Kinase"
+    }
+  ],
+  "screened": [
+    {
+      "rank": 1,
+      "target_id": "CHEMBL203",
+      "protein_family": "Kinase",
+      "target_name": "Epidermal growth factor receptor",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens",
+      "status": "selected",
+      "rejection_reasons": [],
+      "endpoint_attempts": [
+        {
+          "endpoint": "IC50",
+          "n_raw_activity_records": 18454,
+          "n_train": 6552,
+          "n_test": 2469,
+          "n_test_cliff": 900,
+          "n_prosp_cliff": 91,
+          "train_year_range": [
+            1989,
+            2020
+          ],
+          "test_year_range": [
+            2021,
+            2025
+          ],
+          "test_to_train_median_s_max": 0.44999998807907104,
+          "curation_audit": {
+            "canonical_groups_before_conflict_filter": 10245,
+            "canonical_groups_with_pre_and_post_cutoff_reports": 203,
+            "conflict_dropped_molecules": 1215,
+            "eligible_records_after_standardization": 15870,
+            "invalid_pchembl": 331,
+            "missing_document_year": 39,
+            "missing_smiles": 17,
+            "molecular_weight_above_1000": 175,
+            "post_cutoff_measurements_excluded_from_training_aggregation": 392,
+            "potential_duplicate_not_zero": 2022,
+            "retained_train_molecules_with_post_cutoff_measurements": 167,
+            "test_molecules_dropped_for_train_inchikey14_overlap": 9,
+            "train_labels_changed_by_future_measurements": 0,
+            "train_molecules_dropped_by_future_measurement_conflict": 0,
+            "train_molecules_added_by_future_measurements": 0
+          },
+          "raw_pages": {
+            "raw/CHEMBL203_IC50_offset_0.json": "f74951543a0ae7d51d97f8aebf1a14b8da994f332957dd50566de7f9301b47b6",
+            "raw/CHEMBL203_IC50_offset_1000.json": "32f821fbd0596d39d85f010338bf4782df603931934cc12832504696f65c62ad",
+            "raw/CHEMBL203_IC50_offset_2000.json": "634d0b91a34062164f277a2c1cbe0501de3bff77298f8f41647d5eab0d20dbf8",
+            "raw/CHEMBL203_IC50_offset_3000.json": "1ff15719d30d0016709390c38f1ac13b8a8dbe357f177c4677631e96ab0fbfa4",
+            "raw/CHEMBL203_IC50_offset_4000.json": "0487c29d1c934fece69db869aa50b70bf6e5b7dd55c3882b136d205afa9b5317",
+            "raw/CHEMBL203_IC50_offset_5000.json": "97f513fc1f2bcf20f58c30bec6d43cfe2fac0aadd071e8faaf51ad97b26fafcb",
+            "raw/CHEMBL203_IC50_offset_6000.json": "c91f4d8fbfdd56c7e9f8d409332a86301de66ec6913eb034669009685e2db6dd",
+            "raw/CHEMBL203_IC50_offset_7000.json": "2c99dbc03b2adf73f640e68175f72bdff3a0cea7c187df7503f404579c7321dc",
+            "raw/CHEMBL203_IC50_offset_8000.json": "dec2d5a6786e4002ac1f5ee4f25cfaaacb7d1707517e5ab8063185b8076dd68d",
+            "raw/CHEMBL203_IC50_offset_9000.json": "6eec6f33d3145b4a7b1610a771ec0483f1f892d059d7f3168adb766cad12005f",
+            "raw/CHEMBL203_IC50_offset_10000.json": "54045e0ecfe960d1c8a6e9c478b38589d8621a4ef3063375dec96be3fe86ca3f",
+            "raw/CHEMBL203_IC50_offset_11000.json": "498687297d0dd93e571b6ab5139501524e6b7606cc32831b6a0b718bb94e7794",
+            "raw/CHEMBL203_IC50_offset_12000.json": "084b03adcee2551631600cc43efd7df6367eb0f93d6c94047d1644a4fa88c369",
+            "raw/CHEMBL203_IC50_offset_13000.json": "267cf4af5ddd4a17916b54ff5215408906a7fc6710759a833b98bfd396f4885c",
+            "raw/CHEMBL203_IC50_offset_14000.json": "2e3e683b055fc95fe8734424303597b23c079c25b17a3401fe641679bd6aa77c",
+            "raw/CHEMBL203_IC50_offset_15000.json": "ff8aec9aa50ec6cf24b52c541c77d97fd9b266164b8f0f9eaa018c5f3d6c4f6d",
+            "raw/CHEMBL203_IC50_offset_16000.json": "5662f4ffa9a2a3f0c2dc206b0652f737e15959a438cbe9c997e232d9b0b626cd",
+            "raw/CHEMBL203_IC50_offset_17000.json": "e0b1e91327d0732a65918010ce530b0a0979d221b50038ac03d4bfdbdaff3981",
+            "raw/CHEMBL203_IC50_offset_18000.json": "bd9debe4453fc93c8b61b1e33d684d77eeb1e679f14f995ea95c656ebd5fa23f",
+            "raw/CHEMBL203_IC50_documents_0.json": "0f8ad2cff13225670f0daaa34d6d9f79ce11878e6257425fd84e5b5cbd4e9b7c"
+          },
+          "test_cliff_fraction": 0.3645200486026732,
+          "prospective_cliff_fraction": 0.036857027136492505,
+          "rejection_reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "target_id": "CHEMBL279",
+      "protein_family": "Kinase",
+      "target_name": "Vascular endothelial growth factor receptor 2",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens",
+      "status": "selected",
+      "rejection_reasons": [],
+      "endpoint_attempts": [
+        {
+          "endpoint": "IC50",
+          "n_raw_activity_records": 12828,
+          "n_train": 7947,
+          "n_test": 962,
+          "n_test_cliff": 263,
+          "n_prosp_cliff": 88,
+          "train_year_range": [
+            1999,
+            2020
+          ],
+          "test_year_range": [
+            2021,
+            2025
+          ],
+          "test_to_train_median_s_max": 0.45588234066963196,
+          "curation_audit": {
+            "canonical_groups_before_conflict_filter": 9522,
+            "canonical_groups_with_pre_and_post_cutoff_reports": 38,
+            "conflict_dropped_molecules": 612,
+            "eligible_records_after_standardization": 11418,
+            "invalid_pchembl": 118,
+            "missing_smiles": 4,
+            "molecular_weight_above_1000": 5,
+            "post_cutoff_measurements_excluded_from_training_aggregation": 60,
+            "potential_duplicate_not_zero": 1283,
+            "retained_train_molecules_with_post_cutoff_measurements": 28,
+            "test_molecules_dropped_for_train_inchikey14_overlap": 1,
+            "train_labels_changed_by_future_measurements": 0,
+            "train_molecules_dropped_by_future_measurement_conflict": 0,
+            "train_molecules_added_by_future_measurements": 0
+          },
+          "raw_pages": {
+            "raw/CHEMBL279_IC50_offset_0.json": "66d130afaf40f7d8684b09a22b96a7a8c032475c0597de377e2dde17add9a5e3",
+            "raw/CHEMBL279_IC50_offset_1000.json": "e834d0eed738242118951a64b9a0e6979d7af2e0986dc5a1d6bcd95d256a280b",
+            "raw/CHEMBL279_IC50_offset_2000.json": "f1d4a6cb07a0307819f13effce71902bc634f7df29e65efecf5291b581e8dbfa",
+            "raw/CHEMBL279_IC50_offset_3000.json": "405decbfc67c20df826788fda5fd67e56ba6c6d3a3bd04e81440a840fbe94340",
+            "raw/CHEMBL279_IC50_offset_4000.json": "d039db5991663df9627420497761467beae90ded43c07d7e97943939dad3211d",
+            "raw/CHEMBL279_IC50_offset_5000.json": "4b89e28166715947bd04c041fc46ae791c8595b5920261ed02e913bca122ade5",
+            "raw/CHEMBL279_IC50_offset_6000.json": "74bf967d256e9dbfa7fc1cb59ece51ff8535fdec0c17197757ec84f27b46df9b",
+            "raw/CHEMBL279_IC50_offset_7000.json": "b2c42b3882fa8729a75707078fc16b0947510beb7dbde88585a1cd37ffc54356",
+            "raw/CHEMBL279_IC50_offset_8000.json": "dd79e7b29082d57db3ec8340601643ea1d86bf8b4242030bb562cfb48c2b49d7",
+            "raw/CHEMBL279_IC50_offset_9000.json": "12a39dbc4aa81b97bdb42f72a02ce2b9c7015444c385702027f13a31477bc4ce",
+            "raw/CHEMBL279_IC50_offset_10000.json": "1c45a0ef53d264dafba1fa58e1a6bb8dc636ccf98a1fc83db72a231e18be7384",
+            "raw/CHEMBL279_IC50_offset_11000.json": "854dd9b3a86cf34d640aecbe1df0262baeda0ccf77149195647a6687f2e342a0",
+            "raw/CHEMBL279_IC50_offset_12000.json": "912bbe71b04d3f8d0e0bd82ad2f82d15a4cc74f615ff98398f69448df847f7ca"
+          },
+          "test_cliff_fraction": 0.2733887733887734,
+          "prospective_cliff_fraction": 0.09147609147609148,
+          "rejection_reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "target_id": "CHEMBL251",
+      "protein_family": "GPCR",
+      "target_name": "Adenosine receptor A2a",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens",
+      "status": "selected",
+      "rejection_reasons": [],
+      "endpoint_attempts": [
+        {
+          "endpoint": "Ki",
+          "n_raw_activity_records": 6090,
+          "n_train": 4345,
+          "n_test": 557,
+          "n_test_cliff": 198,
+          "n_prosp_cliff": 38,
+          "train_year_range": [
+            1989,
+            2020
+          ],
+          "test_year_range": [
+            2021,
+            2025
+          ],
+          "test_to_train_median_s_max": 0.534246563911438,
+          "curation_audit": {
+            "canonical_groups_before_conflict_filter": 4945,
+            "canonical_groups_with_pre_and_post_cutoff_reports": 20,
+            "conflict_dropped_molecules": 42,
+            "data_validity_comment": 153,
+            "eligible_records_after_standardization": 5298,
+            "invalid_pchembl": 19,
+            "missing_document_year": 23,
+            "molecular_weight_above_1000": 13,
+            "post_cutoff_measurements_excluded_from_training_aggregation": 21,
+            "potential_duplicate_not_zero": 584,
+            "retained_train_molecules_with_post_cutoff_measurements": 17,
+            "test_molecules_dropped_for_train_inchikey14_overlap": 1,
+            "train_labels_changed_by_future_measurements": 0,
+            "train_molecules_dropped_by_future_measurement_conflict": 0,
+            "train_molecules_added_by_future_measurements": 0
+          },
+          "raw_pages": {
+            "raw/CHEMBL251_Ki_offset_0.json": "936e8c59cbf6254c229d1dfdc262088b7e19fa8a0d9dbe48906ee89c79360bdc",
+            "raw/CHEMBL251_Ki_offset_1000.json": "65f686c810cefefe7993fa121d85743ced4edca2d9462605dbcb5939d0d7e2e4",
+            "raw/CHEMBL251_Ki_offset_2000.json": "1dfcc1c3c1c2ff13e017f1513b8f8fea51ae231cece0bc9ea6b4d88f4402dc79",
+            "raw/CHEMBL251_Ki_offset_3000.json": "ee73beca1db1758ce00272b64b228aaa75150854a02c35d7bf25b4b51455196d",
+            "raw/CHEMBL251_Ki_offset_4000.json": "9ba1a80f4b547f9e5ff6b4ebc41460af7b0b9f945a49ff17941aa21cfe32d58d",
+            "raw/CHEMBL251_Ki_offset_5000.json": "690453278e22ed7d6e4e2218c3228d4be170669ce8122ddc7792f5ed1b4a3bc0",
+            "raw/CHEMBL251_Ki_offset_6000.json": "93f52d45a5cf41123d5b55e5c9cb7a98ab2c0da32395689c3e995f479a0a959a",
+            "raw/CHEMBL251_Ki_documents_0.json": "0f8ad2cff13225670f0daaa34d6d9f79ce11878e6257425fd84e5b5cbd4e9b7c"
+          },
+          "test_cliff_fraction": 0.35547576301615796,
+          "prospective_cliff_fraction": 0.06822262118491922,
+          "rejection_reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "target_id": "CHEMBL253",
+      "protein_family": "GPCR",
+      "target_name": "Cannabinoid receptor 2",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens",
+      "status": "selected",
+      "rejection_reasons": [],
+      "endpoint_attempts": [
+        {
+          "endpoint": "Ki",
+          "n_raw_activity_records": 5157,
+          "n_train": 3743,
+          "n_test": 255,
+          "n_test_cliff": 141,
+          "n_prosp_cliff": 36,
+          "train_year_range": [
+            1996,
+            2020
+          ],
+          "test_year_range": [
+            2021,
+            2025
+          ],
+          "test_to_train_median_s_max": 0.591549277305603,
+          "curation_audit": {
+            "canonical_groups_before_conflict_filter": 4042,
+            "canonical_groups_with_pre_and_post_cutoff_reports": 26,
+            "conflict_dropped_molecules": 34,
+            "eligible_records_after_standardization": 4591,
+            "invalid_pchembl": 5,
+            "molecular_weight_above_1000": 1,
+            "post_cutoff_measurements_excluded_from_training_aggregation": 33,
+            "potential_duplicate_not_zero": 560,
+            "retained_train_molecules_with_post_cutoff_measurements": 22,
+            "test_molecules_dropped_for_train_inchikey14_overlap": 10,
+            "train_labels_changed_by_future_measurements": 0,
+            "train_molecules_dropped_by_future_measurement_conflict": 0,
+            "train_molecules_added_by_future_measurements": 0
+          },
+          "raw_pages": {
+            "raw/CHEMBL253_Ki_offset_0.json": "933572de26a123328ae4d4155b15b405584146626e61f965d971e2ac12c5d193",
+            "raw/CHEMBL253_Ki_offset_1000.json": "fce095663038cfc6ae89380283702520e3a4a6467f4a7e299b86251d3b8a5732",
+            "raw/CHEMBL253_Ki_offset_2000.json": "c7cfab7ef790a0a4275970ee42b617729ed8b17e3a60c54aeea5b31dd0625062",
+            "raw/CHEMBL253_Ki_offset_3000.json": "9f2e9b3a6b43172ef2e13b83bf3f7378e6c6b990b129c6e687562fd4c662ff57",
+            "raw/CHEMBL253_Ki_offset_4000.json": "51b4a3586f5f26e8bb822613c02740db42b98743347fc7d29bdfedc3a589848b",
+            "raw/CHEMBL253_Ki_offset_5000.json": "780568c04e06dc9ff1446d7367278a59b969785aa787391bb4311d89b7d47305"
+          },
+          "test_cliff_fraction": 0.5529411764705883,
+          "prospective_cliff_fraction": 0.1411764705882353,
+          "rejection_reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "target_id": "CHEMBL205",
+      "protein_family": "Metalloenzyme",
+      "target_name": "Carbonic anhydrase 2",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens",
+      "status": "selected",
+      "rejection_reasons": [],
+      "endpoint_attempts": [
+        {
+          "endpoint": "Ki",
+          "n_raw_activity_records": 11683,
+          "n_train": 5660,
+          "n_test": 1692,
+          "n_test_cliff": 697,
+          "n_prosp_cliff": 214,
+          "train_year_range": [
+            1987,
+            2020
+          ],
+          "test_year_range": [
+            2021,
+            2025
+          ],
+          "test_to_train_median_s_max": 0.5,
+          "curation_audit": {
+            "canonical_groups_before_conflict_filter": 7432,
+            "canonical_groups_with_pre_and_post_cutoff_reports": 36,
+            "conflict_dropped_molecules": 74,
+            "data_validity_comment": 7,
+            "eligible_records_after_standardization": 7791,
+            "heavy_atoms_below_6": 21,
+            "invalid_pchembl": 942,
+            "missing_smiles": 7,
+            "molecular_weight_above_1000": 13,
+            "post_cutoff_measurements_excluded_from_training_aggregation": 43,
+            "potential_duplicate_not_zero": 2902,
+            "retained_train_molecules_with_post_cutoff_measurements": 33,
+            "test_molecules_dropped_for_train_inchikey14_overlap": 6,
+            "train_labels_changed_by_future_measurements": 0,
+            "train_molecules_dropped_by_future_measurement_conflict": 0,
+            "train_molecules_added_by_future_measurements": 0
+          },
+          "raw_pages": {
+            "raw/CHEMBL205_Ki_offset_0.json": "99ae52dc93799ab82ff84ff6d3c441739f0ae430b22b1faf11a1fa170412ed45",
+            "raw/CHEMBL205_Ki_offset_1000.json": "70798af66f30f2f46fc1bc27ff27bfb1aeda0aa17e9744e1a472305f2f0eac12",
+            "raw/CHEMBL205_Ki_offset_2000.json": "99b74e5f845ce8e3147f006c7abf09c0aabb10452db19386686f7a25853aa5d1",
+            "raw/CHEMBL205_Ki_offset_3000.json": "3d1169f74ca936fdd0d60a75de82b587a804db94bb1633a341d105316d61fdc0",
+            "raw/CHEMBL205_Ki_offset_4000.json": "03d2c5d4218fa3b1b4709564500ae15916fd50dcb471492010d17700c0c9352b",
+            "raw/CHEMBL205_Ki_offset_5000.json": "3fc3fd241cd54941856ded0659935217032d661a2a57ef1303e5078002d0f70a",
+            "raw/CHEMBL205_Ki_offset_6000.json": "c30b06a6f9368f14327fd3a1859dc52a70d28242aa01ce360ce2316ac7d62cd0",
+            "raw/CHEMBL205_Ki_offset_7000.json": "f70a62c912b21acd94b6c5a57940868d3059e9cef6046a0a28dea317c642ec29",
+            "raw/CHEMBL205_Ki_offset_8000.json": "058da427d481e000a3a01841d6325c8a08333e6d5d52a5de33c0d6508bc7e895",
+            "raw/CHEMBL205_Ki_offset_9000.json": "e9d4b7ac2334d7c376c3d5a98973670eab488ce3b5e307d384127a14abd7bc67",
+            "raw/CHEMBL205_Ki_offset_10000.json": "375872a775f2a8ff3e993c7e5768e1bfa447414986eebea43c9959b2c776496b",
+            "raw/CHEMBL205_Ki_offset_11000.json": "1da362502df494aa6f0b136b99c786d07fa5cbc2f9e54640c08d93904261667d"
+          },
+          "test_cliff_fraction": 0.4119385342789598,
+          "prospective_cliff_fraction": 0.12647754137115838,
+          "rejection_reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "target_id": "CHEMBL240",
+      "protein_family": "Ion channel",
+      "target_name": "Voltage-gated inwardly rectifying potassium channel KCNH2",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens",
+      "status": "rejected",
+      "rejection_reasons": [
+        "IC50: n_prosp_cliff=4 < 10"
+      ],
+      "endpoint_attempts": [
+        {
+          "endpoint": "IC50",
+          "n_raw_activity_records": 10228,
+          "n_train": 7586,
+          "n_test": 497,
+          "n_test_cliff": 88,
+          "n_prosp_cliff": 4,
+          "train_year_range": [
+            2003,
+            2020
+          ],
+          "test_year_range": [
+            2021,
+            2024
+          ],
+          "test_to_train_median_s_max": 0.3333333432674408,
+          "curation_audit": {
+            "canonical_groups_before_conflict_filter": 8183,
+            "canonical_groups_with_pre_and_post_cutoff_reports": 23,
+            "conflict_dropped_molecules": 95,
+            "eligible_records_after_standardization": 8900,
+            "invalid_pchembl": 228,
+            "missing_document_year": 36,
+            "missing_smiles": 2,
+            "molecular_weight_above_1000": 3,
+            "post_cutoff_measurements_excluded_from_training_aggregation": 24,
+            "potential_duplicate_not_zero": 1059,
+            "retained_train_molecules_with_post_cutoff_measurements": 21,
+            "test_molecules_dropped_for_train_inchikey14_overlap": 5,
+            "train_labels_changed_by_future_measurements": 0,
+            "train_molecules_dropped_by_future_measurement_conflict": 0,
+            "train_molecules_added_by_future_measurements": 0
+          },
+          "raw_pages": {
+            "raw/CHEMBL240_IC50_offset_0.json": "c8e4673839ad0db27bb91b6b1d105a4fec97e7509950a20abbf52efffc5b319c",
+            "raw/CHEMBL240_IC50_offset_1000.json": "ed7066bef6723497d25c4c450bd51ca88e409e4604758f85afd40ffcc6fb87b0",
+            "raw/CHEMBL240_IC50_offset_2000.json": "08dfc6cbf48d408e26f1234338d071fccf7b990540f34b01265278d793851817",
+            "raw/CHEMBL240_IC50_offset_3000.json": "eea408ba8db3f4de39cb244767d92cfdecd2e54269d99a7d4b2f268854a41cad",
+            "raw/CHEMBL240_IC50_offset_4000.json": "93d7ce92c44ad5e41671398c1301e92fdbc0758f66e0475edd343bb641747ef8",
+            "raw/CHEMBL240_IC50_offset_5000.json": "b176e91d35e7223f4a4a90a716e5fadb2a2648f8b415aa9bb54aca3298a48866",
+            "raw/CHEMBL240_IC50_offset_6000.json": "4cc3aa1554930a15b43884b65215bb3b25a7cd793ff9edade20f9433d69e8b8d",
+            "raw/CHEMBL240_IC50_offset_7000.json": "c2c6aa1ff83143df646a8f686cbfc385238ec421d52684df767c5cc8732d7b48",
+            "raw/CHEMBL240_IC50_offset_8000.json": "f1a4035e97082697223effe0f4b0ef6665bc1e898ea165b6c117baaab70b0c78",
+            "raw/CHEMBL240_IC50_offset_9000.json": "0e56059cdbf031dcf62713f3f1fcf39fa7a592f0a6cf046cc1f77759e36cdc64",
+            "raw/CHEMBL240_IC50_offset_10000.json": "e88061a973d63dd8ddbd855b660b59b6915fb17ac3fcf18f1b7566837110257e",
+            "raw/CHEMBL240_IC50_documents_0.json": "0f8ad2cff13225670f0daaa34d6d9f79ce11878e6257425fd84e5b5cbd4e9b7c"
+          },
+          "test_cliff_fraction": 0.17706237424547283,
+          "prospective_cliff_fraction": 0.008048289738430584,
+          "rejection_reasons": [
+            "n_prosp_cliff=4 < 10"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "target_id": "CHEMBL217",
+      "protein_family": "GPCR",
+      "target_name": "D(2) dopamine receptor",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens",
+      "status": "selected",
+      "rejection_reasons": [],
+      "endpoint_attempts": [
+        {
+          "endpoint": "Ki",
+          "n_raw_activity_records": 11430,
+          "n_train": 6620,
+          "n_test": 1073,
+          "n_test_cliff": 258,
+          "n_prosp_cliff": 89,
+          "train_year_range": [
+            1988,
+            2020
+          ],
+          "test_year_range": [
+            2021,
+            2025
+          ],
+          "test_to_train_median_s_max": 0.560606062412262,
+          "curation_audit": {
+            "canonical_groups_before_conflict_filter": 7862,
+            "canonical_groups_with_pre_and_post_cutoff_reports": 49,
+            "conflict_dropped_molecules": 164,
+            "eligible_records_after_standardization": 9922,
+            "invalid_pchembl": 29,
+            "missing_document_year": 59,
+            "missing_smiles": 22,
+            "molecular_weight_above_1000": 129,
+            "post_cutoff_measurements_excluded_from_training_aggregation": 68,
+            "potential_duplicate_not_zero": 1269,
+            "retained_train_molecules_with_post_cutoff_measurements": 36,
+            "test_molecules_dropped_for_train_inchikey14_overlap": 5,
+            "train_labels_changed_by_future_measurements": 0,
+            "train_molecules_dropped_by_future_measurement_conflict": 0,
+            "train_molecules_added_by_future_measurements": 0
+          },
+          "raw_pages": {
+            "raw/CHEMBL217_Ki_offset_0.json": "522048e71af57a82808c1db008124d92575a02e10a014f7eb43fe6482032bb23",
+            "raw/CHEMBL217_Ki_offset_1000.json": "a4971e2d623d94390d6c575d34e3ee2c214cc36d14351c8710db5703519a3afd",
+            "raw/CHEMBL217_Ki_offset_2000.json": "124ecdf254bf6a23e1f6b800920e9c23b18bca2529d7c1918a82e07ae03eaab2",
+            "raw/CHEMBL217_Ki_offset_3000.json": "c42f22b50c1f1696a5d73831f5fb198c8b856d20552ad942c22ef0493610275b",
+            "raw/CHEMBL217_Ki_offset_4000.json": "df7a0e5152dcee205f573c4760e5008710caa30680db76db8b0bdf35ab94a1ff",
+            "raw/CHEMBL217_Ki_offset_5000.json": "46367d0ff0fc7d0b706fc460c070cf9ca6f4368dfc2852c8fe48cb4d78bcc27a",
+            "raw/CHEMBL217_Ki_offset_6000.json": "823cbb9df3b4fd15c4afe8d654858dd6af7c8504417a8293aaa87d8eed51dfc6",
+            "raw/CHEMBL217_Ki_offset_7000.json": "063d2a167995a3522b2ae11b96a3fdf3be64b809dcdc8b6cd469c165f133f2a2",
+            "raw/CHEMBL217_Ki_offset_8000.json": "ef6f8665f8f8cbcda16b4eebd71cf2b51b4ab66054123e8d09f36021662b407f",
+            "raw/CHEMBL217_Ki_offset_9000.json": "53dccef41c8d2c4752d244bd0d28668eed58ede98592a908570cec31e15d5c37",
+            "raw/CHEMBL217_Ki_offset_10000.json": "3db88f5d418a8bc9de493852b3dde16efabffbcb62ff271247f9e8651fe75c57",
+            "raw/CHEMBL217_Ki_offset_11000.json": "5268e05d68bd4ab37429b6d91aaf888d4f80f05fa1f9f5473b2a3510d9c27fdb",
+            "raw/CHEMBL217_Ki_documents_0.json": "0f8ad2cff13225670f0daaa34d6d9f79ce11878e6257425fd84e5b5cbd4e9b7c"
+          },
+          "test_cliff_fraction": 0.24044734389561975,
+          "prospective_cliff_fraction": 0.08294501397949673,
+          "rejection_reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "target_id": "CHEMBL2487",
+      "protein_family": "Aspartyl protease",
+      "target_name": "Amyloid-beta precursor protein",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens",
+      "status": "rejected",
+      "rejection_reasons": [
+        "ChEMBL 37 maps the listed ID to Amyloid-beta precursor protein, which conflicts with the handoff identity BACE1"
+      ],
+      "endpoint_attempts": []
+    },
+    {
+      "rank": 9,
+      "target_id": "CHEMBL220",
+      "protein_family": "Hydrolase",
+      "target_name": "Acetylcholinesterase",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens",
+      "status": "selected",
+      "rejection_reasons": [],
+      "endpoint_attempts": [
+        {
+          "endpoint": "IC50",
+          "n_raw_activity_records": 7720,
+          "n_train": 4388,
+          "n_test": 1159,
+          "n_test_cliff": 294,
+          "n_prosp_cliff": 54,
+          "train_year_range": [
+            1986,
+            2020
+          ],
+          "test_year_range": [
+            2021,
+            2025
+          ],
+          "test_to_train_median_s_max": 0.4395604431629181,
+          "curation_audit": {
+            "canonical_groups_before_conflict_filter": 5636,
+            "canonical_groups_with_pre_and_post_cutoff_reports": 45,
+            "conflict_dropped_molecules": 81,
+            "eligible_records_after_standardization": 6350,
+            "heavy_atoms_below_6": 1,
+            "invalid_pchembl": 527,
+            "missing_document_year": 30,
+            "missing_smiles": 1,
+            "molecular_weight_above_1000": 3,
+            "post_cutoff_measurements_excluded_from_training_aggregation": 73,
+            "potential_duplicate_not_zero": 808,
+            "retained_train_molecules_with_post_cutoff_measurements": 35,
+            "test_molecules_dropped_for_train_inchikey14_overlap": 8,
+            "train_labels_changed_by_future_measurements": 0,
+            "train_molecules_dropped_by_future_measurement_conflict": 0,
+            "train_molecules_added_by_future_measurements": 0
+          },
+          "raw_pages": {
+            "raw/CHEMBL220_IC50_offset_0.json": "890e4eba63d483baf03ee02b4a67a92c43610044c6671682e87a15303f693dea",
+            "raw/CHEMBL220_IC50_offset_1000.json": "a7c00dfc80fd14a0c55a70574fe891df2523c7ac8e60e118841bd3489dec6f07",
+            "raw/CHEMBL220_IC50_offset_2000.json": "def0c56322d116de81783dcaf18291c758be22a9c896773e86f4f2833341cd0a",
+            "raw/CHEMBL220_IC50_offset_3000.json": "f4201ac7a5d1087c99976941e3d2095ac3f0bf6ae81ee5fe112ae2632cdd698e",
+            "raw/CHEMBL220_IC50_offset_4000.json": "748111690a1840dc1c97b89920375e3358b74618044d58db6f319f76ca71f9a7",
+            "raw/CHEMBL220_IC50_offset_5000.json": "b4cb21524cce1ca75dc8441e95f85f60e3b714209af4165bd0452894619c54f3",
+            "raw/CHEMBL220_IC50_offset_6000.json": "39b0b6d700b9890c9bb632b337e611b6374cecd95b80ca31724f90f038f7f6f5",
+            "raw/CHEMBL220_IC50_offset_7000.json": "ad6068b2e4a22f3e602fe166f2fef1d48387f791fbc15a026c22d390ddac5952",
+            "raw/CHEMBL220_IC50_documents_0.json": "0f8ad2cff13225670f0daaa34d6d9f79ce11878e6257425fd84e5b5cbd4e9b7c"
+          },
+          "test_cliff_fraction": 0.25366695427092323,
+          "prospective_cliff_fraction": 0.04659188955996549,
+          "rejection_reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "target_id": "CHEMBL325",
+      "protein_family": "Epigenetic enzyme",
+      "target_name": "Histone deacetylase 1",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens",
+      "status": "selected",
+      "rejection_reasons": [],
+      "endpoint_attempts": [
+        {
+          "endpoint": "IC50",
+          "n_raw_activity_records": 10096,
+          "n_train": 4932,
+          "n_test": 2858,
+          "n_test_cliff": 928,
+          "n_prosp_cliff": 232,
+          "train_year_range": [
+            2001,
+            2020
+          ],
+          "test_year_range": [
+            2021,
+            2025
+          ],
+          "test_to_train_median_s_max": 0.4810126721858978,
+          "curation_audit": {
+            "canonical_groups_before_conflict_filter": 7886,
+            "canonical_groups_with_pre_and_post_cutoff_reports": 88,
+            "conflict_dropped_molecules": 90,
+            "eligible_records_after_standardization": 8633,
+            "invalid_pchembl": 48,
+            "missing_smiles": 8,
+            "molecular_weight_above_1000": 33,
+            "post_cutoff_measurements_excluded_from_training_aggregation": 164,
+            "potential_duplicate_not_zero": 1374,
+            "retained_train_molecules_with_post_cutoff_measurements": 76,
+            "test_molecules_dropped_for_train_inchikey14_overlap": 6,
+            "train_labels_changed_by_future_measurements": 0,
+            "train_molecules_dropped_by_future_measurement_conflict": 0,
+            "train_molecules_added_by_future_measurements": 0
+          },
+          "raw_pages": {
+            "raw/CHEMBL325_IC50_offset_0.json": "309d2d7d49d882c1e4b786f8dd05b63bebf122ccb57253a964b6a24a67bac949",
+            "raw/CHEMBL325_IC50_offset_1000.json": "15f2c6582a35dd8a4b02200c4d4f022d2cd283143fe47d7b115c090547dfc4f6",
+            "raw/CHEMBL325_IC50_offset_2000.json": "6408f646786b62b271cb2ba749c9ba01bebeabc0811ec2f7efddbc92e056e2fd",
+            "raw/CHEMBL325_IC50_offset_3000.json": "5add5637d6af5feea682774566e7e4e918a916f6e31aee08cc2bedeaa3693247",
+            "raw/CHEMBL325_IC50_offset_4000.json": "de407678a58679a55901e399b30f3700e60e2d9455a597771faf707e41a90877",
+            "raw/CHEMBL325_IC50_offset_5000.json": "650499300ab98d0a0c5c57af2f5d1fb56602d2668c21b4ebd0d0f4b8be67a2ab",
+            "raw/CHEMBL325_IC50_offset_6000.json": "71105ceda089c7a9a49cd3d85deebd06d74e0ea12b6db99c5742c7d68c0b8fea",
+            "raw/CHEMBL325_IC50_offset_7000.json": "a3e2bcdecc369d54640ff2528e5ca85456115bd5639808b26117719745a75d56",
+            "raw/CHEMBL325_IC50_offset_8000.json": "16e588337ddb3f2bfb25004e9641d548c053b91faef63928634e84612564c609",
+            "raw/CHEMBL325_IC50_offset_9000.json": "e210de62ebad12aceaef3bf0dc88263ed79542cb478941fede3632584e6572ad",
+            "raw/CHEMBL325_IC50_offset_10000.json": "39186bbb67bcebb815ef4da3063946d39a30760b81a2ff9d4177c55cc25a5097"
+          },
+          "test_cliff_fraction": 0.32470258922323303,
+          "prospective_cliff_fraction": 0.08117564730580826,
+          "rejection_reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "target_id": "CHEMBL284",
+      "protein_family": "Serine protease",
+      "target_name": "Dipeptidyl peptidase 4",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens",
+      "status": "selected",
+      "rejection_reasons": [],
+      "endpoint_attempts": [
+        {
+          "endpoint": "IC50",
+          "n_raw_activity_records": 4879,
+          "n_train": 3470,
+          "n_test": 301,
+          "n_test_cliff": 55,
+          "n_prosp_cliff": 27,
+          "train_year_range": [
+            1996,
+            2020
+          ],
+          "test_year_range": [
+            2021,
+            2025
+          ],
+          "test_to_train_median_s_max": 0.4545454680919647,
+          "curation_audit": {
+            "canonical_groups_before_conflict_filter": 3849,
+            "canonical_groups_with_pre_and_post_cutoff_reports": 34,
+            "conflict_dropped_molecules": 71,
+            "eligible_records_after_standardization": 4237,
+            "invalid_pchembl": 206,
+            "missing_smiles": 4,
+            "molecular_weight_above_1000": 1,
+            "post_cutoff_measurements_excluded_from_training_aggregation": 45,
+            "potential_duplicate_not_zero": 431,
+            "retained_train_molecules_with_post_cutoff_measurements": 22,
+            "test_molecules_dropped_for_train_inchikey14_overlap": 7,
+            "train_labels_changed_by_future_measurements": 0,
+            "train_molecules_dropped_by_future_measurement_conflict": 0,
+            "train_molecules_added_by_future_measurements": 0
+          },
+          "raw_pages": {
+            "raw/CHEMBL284_IC50_offset_0.json": "1ff79f8f5b334bdf552fef1faad4e67631152c84983c610111604bd3a0e9874f",
+            "raw/CHEMBL284_IC50_offset_1000.json": "a1137e3274ecc848f32ccd7142704f09d4421725cbc529db526b5a50ee8d4f63",
+            "raw/CHEMBL284_IC50_offset_2000.json": "3fc9651fa7580a01ba651d94eb11b63c04f9097dfaa39524c682abc40571c22f",
+            "raw/CHEMBL284_IC50_offset_3000.json": "7b303811f98c911ee7dd88ab7c42e4ba8c7908b581d3384d9b5cc90740b813ef",
+            "raw/CHEMBL284_IC50_offset_4000.json": "e1315668fa599ac90ab692e5e9e806efade1747f61ffc275fefd8145ec0ce136"
+          },
+          "test_cliff_fraction": 0.18272425249169436,
+          "prospective_cliff_fraction": 0.08970099667774087,
+          "rejection_reasons": []
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "target_id": "CHEMBL260",
+      "protein_family": "Kinase",
+      "target_name": "Mitogen-activated protein kinase 14",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens",
+      "status": "selected",
+      "rejection_reasons": [],
+      "endpoint_attempts": [
+        {
+          "endpoint": "IC50",
+          "n_raw_activity_records": 6219,
+          "n_train": 3947,
+          "n_test": 450,
+          "n_test_cliff": 169,
+          "n_prosp_cliff": 33,
+          "train_year_range": [
+            1998,
+            2020
+          ],
+          "test_year_range": [
+            2021,
+            2025
+          ],
+          "test_to_train_median_s_max": 0.44155845046043396,
+          "curation_audit": {
+            "canonical_groups_before_conflict_filter": 4681,
+            "canonical_groups_with_pre_and_post_cutoff_reports": 17,
+            "conflict_dropped_molecules": 284,
+            "eligible_records_after_standardization": 5544,
+            "invalid_pchembl": 17,
+            "missing_document_year": 28,
+            "missing_smiles": 5,
+            "molecular_weight_above_1000": 5,
+            "post_cutoff_measurements_excluded_from_training_aggregation": 33,
+            "potential_duplicate_not_zero": 620,
+            "retained_train_molecules_with_post_cutoff_measurements": 9,
+            "test_molecules_dropped_for_train_inchikey14_overlap": 0,
+            "train_labels_changed_by_future_measurements": 0,
+            "train_molecules_dropped_by_future_measurement_conflict": 0,
+            "train_molecules_added_by_future_measurements": 0
+          },
+          "raw_pages": {
+            "raw/CHEMBL260_IC50_offset_0.json": "ba963856d767f3858fbb9d91d76a4153ad32858d6cc85848f76201fbdd0196f6",
+            "raw/CHEMBL260_IC50_offset_1000.json": "efb4ca35a0b30395ff662eb882c99c7f3f689ce2fdf5d6c9961c9111b4075a14",
+            "raw/CHEMBL260_IC50_offset_2000.json": "e9373e101a5f09dba2d03ab886062f328e8f03159ce90af3c8aa6597e0dbf65f",
+            "raw/CHEMBL260_IC50_offset_3000.json": "043db22c5810826358e5b395a6e5bae87b955c16fbe1afb18862b38f2294542f",
+            "raw/CHEMBL260_IC50_offset_4000.json": "82bfb3027a419bdc966c48da5c20e086adfd8d6b22ea13dff70644db51f039ab",
+            "raw/CHEMBL260_IC50_offset_5000.json": "0c3431d4c7938cd5ea1c4d19730e83bc370f8b5605bf127c77d6e799303a5f10",
+            "raw/CHEMBL260_IC50_offset_6000.json": "010d2a3684efbb08203c6eb45623366e29b20d41110c71cd33575ac97e5e9fc4",
+            "raw/CHEMBL260_IC50_documents_0.json": "0f8ad2cff13225670f0daaa34d6d9f79ce11878e6257425fd84e5b5cbd4e9b7c"
+          },
+          "test_cliff_fraction": 0.37555555555555553,
+          "prospective_cliff_fraction": 0.07333333333333333,
+          "rejection_reasons": []
+        }
+      ]
+    }
+  ],
+  "selected": [
+    {
+      "rank": 1,
+      "target_id": "CHEMBL203",
+      "target_name": "Epidermal growth factor receptor",
+      "protein_family": "Kinase",
+      "csv": "CHEMBL203_IC50.csv",
+      "csv_sha256": "46bab20b25b37c3ec3fe8eebc904bd69e234a61cdce3efb4d2b372cb3d6a9ef9",
+      "endpoint": "IC50",
+      "n_raw_activity_records": 18454,
+      "n_train": 6552,
+      "n_test": 2469,
+      "n_test_cliff": 900,
+      "n_prosp_cliff": 91,
+      "train_year_range": [
+        1989,
+        2020
+      ],
+      "test_year_range": [
+        2021,
+        2025
+      ],
+      "test_to_train_median_s_max": 0.44999998807907104,
+      "curation_audit": {
+        "canonical_groups_before_conflict_filter": 10245,
+        "canonical_groups_with_pre_and_post_cutoff_reports": 203,
+        "conflict_dropped_molecules": 1215,
+        "eligible_records_after_standardization": 15870,
+        "invalid_pchembl": 331,
+        "missing_document_year": 39,
+        "missing_smiles": 17,
+        "molecular_weight_above_1000": 175,
+        "post_cutoff_measurements_excluded_from_training_aggregation": 392,
+        "potential_duplicate_not_zero": 2022,
+        "retained_train_molecules_with_post_cutoff_measurements": 167,
+        "test_molecules_dropped_for_train_inchikey14_overlap": 9,
+        "train_labels_changed_by_future_measurements": 0,
+        "train_molecules_dropped_by_future_measurement_conflict": 0,
+        "train_molecules_added_by_future_measurements": 0
+      },
+      "raw_pages": {
+        "raw/CHEMBL203_IC50_offset_0.json": "f74951543a0ae7d51d97f8aebf1a14b8da994f332957dd50566de7f9301b47b6",
+        "raw/CHEMBL203_IC50_offset_1000.json": "32f821fbd0596d39d85f010338bf4782df603931934cc12832504696f65c62ad",
+        "raw/CHEMBL203_IC50_offset_2000.json": "634d0b91a34062164f277a2c1cbe0501de3bff77298f8f41647d5eab0d20dbf8",
+        "raw/CHEMBL203_IC50_offset_3000.json": "1ff15719d30d0016709390c38f1ac13b8a8dbe357f177c4677631e96ab0fbfa4",
+        "raw/CHEMBL203_IC50_offset_4000.json": "0487c29d1c934fece69db869aa50b70bf6e5b7dd55c3882b136d205afa9b5317",
+        "raw/CHEMBL203_IC50_offset_5000.json": "97f513fc1f2bcf20f58c30bec6d43cfe2fac0aadd071e8faaf51ad97b26fafcb",
+        "raw/CHEMBL203_IC50_offset_6000.json": "c91f4d8fbfdd56c7e9f8d409332a86301de66ec6913eb034669009685e2db6dd",
+        "raw/CHEMBL203_IC50_offset_7000.json": "2c99dbc03b2adf73f640e68175f72bdff3a0cea7c187df7503f404579c7321dc",
+        "raw/CHEMBL203_IC50_offset_8000.json": "dec2d5a6786e4002ac1f5ee4f25cfaaacb7d1707517e5ab8063185b8076dd68d",
+        "raw/CHEMBL203_IC50_offset_9000.json": "6eec6f33d3145b4a7b1610a771ec0483f1f892d059d7f3168adb766cad12005f",
+        "raw/CHEMBL203_IC50_offset_10000.json": "54045e0ecfe960d1c8a6e9c478b38589d8621a4ef3063375dec96be3fe86ca3f",
+        "raw/CHEMBL203_IC50_offset_11000.json": "498687297d0dd93e571b6ab5139501524e6b7606cc32831b6a0b718bb94e7794",
+        "raw/CHEMBL203_IC50_offset_12000.json": "084b03adcee2551631600cc43efd7df6367eb0f93d6c94047d1644a4fa88c369",
+        "raw/CHEMBL203_IC50_offset_13000.json": "267cf4af5ddd4a17916b54ff5215408906a7fc6710759a833b98bfd396f4885c",
+        "raw/CHEMBL203_IC50_offset_14000.json": "2e3e683b055fc95fe8734424303597b23c079c25b17a3401fe641679bd6aa77c",
+        "raw/CHEMBL203_IC50_offset_15000.json": "ff8aec9aa50ec6cf24b52c541c77d97fd9b266164b8f0f9eaa018c5f3d6c4f6d",
+        "raw/CHEMBL203_IC50_offset_16000.json": "5662f4ffa9a2a3f0c2dc206b0652f737e15959a438cbe9c997e232d9b0b626cd",
+        "raw/CHEMBL203_IC50_offset_17000.json": "e0b1e91327d0732a65918010ce530b0a0979d221b50038ac03d4bfdbdaff3981",
+        "raw/CHEMBL203_IC50_offset_18000.json": "bd9debe4453fc93c8b61b1e33d684d77eeb1e679f14f995ea95c656ebd5fa23f",
+        "raw/CHEMBL203_IC50_documents_0.json": "0f8ad2cff13225670f0daaa34d6d9f79ce11878e6257425fd84e5b5cbd4e9b7c"
+      },
+      "test_cliff_fraction": 0.3645200486026732,
+      "prospective_cliff_fraction": 0.036857027136492505,
+      "rejection_reasons": [],
+      "timeoptw_checkpoint_sha256": "da488890e3650d080c098c4f9b4779c087e3138617bf14a619a4350ca1b47a37",
+      "timeoptw_folds": [
+        {
+          "last_training_year": 2007,
+          "train_index_sha256": "2442e09930a3d8e227caed8e05a6dafb2845c348bf18a821c8cca45af9bddec3",
+          "fit_label_sha256": "2555bb9fe452b8cdcbb521fc359f858780040b6e6f15bdf734cff69775e8c2ee",
+          "historical_only_roster_rows": 13,
+          "label_changes": [
+            [
+              7,
+              5.57
+            ],
+            [
+              248,
+              9.92
+            ],
+            [
+              356,
+              7.26
+            ],
+            [
+              711,
+              4.89
+            ],
+            [
+              744,
+              9.0
+            ],
+            [
+              802,
+              7.18
+            ],
+            [
+              805,
+              8.3
+            ],
+            [
+              905,
+              5.29
+            ],
+            [
+              951,
+              6.72
+            ],
+            [
+              981,
+              6.19
+            ],
+            [
+              984,
+              6.7
+            ],
+            [
+              985,
+              6.47
+            ],
+            [
+              986,
+              6.29
+            ],
+            [
+              994,
+              6.58
+            ],
+            [
+              1042,
+              5.24
+            ],
+            [
+              1107,
+              4.5
+            ],
+            [
+              1188,
+              6.5
+            ],
+            [
+              1296,
+              5.1
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2013,
+          "train_index_sha256": "b34e197e280aeb74b2539b6b00f73a5ba694b43f47c62da3867c6865d5a87761",
+          "fit_label_sha256": "84dbaa15a5624e0261263f5a496f38b419bf865147abcfc63ef42b0af223de53",
+          "historical_only_roster_rows": 18,
+          "label_changes": [
+            [
+              711,
+              4.89
+            ],
+            [
+              744,
+              9.0
+            ],
+            [
+              951,
+              6.72
+            ],
+            [
+              981,
+              6.19
+            ],
+            [
+              984,
+              6.7
+            ],
+            [
+              985,
+              6.47
+            ],
+            [
+              986,
+              6.29
+            ],
+            [
+              1042,
+              5.24
+            ],
+            [
+              1376,
+              7.195
+            ],
+            [
+              2447,
+              7.85
+            ],
+            [
+              3083,
+              6.4
+            ],
+            [
+              3089,
+              5.8
+            ],
+            [
+              3253,
+              5.96
+            ],
+            [
+              3254,
+              6.4
+            ],
+            [
+              3255,
+              5.25
+            ],
+            [
+              3256,
+              8.24
+            ],
+            [
+              3257,
+              7.93
+            ],
+            [
+              3258,
+              7.33
+            ],
+            [
+              3259,
+              7.85
+            ],
+            [
+              3261,
+              7.83
+            ],
+            [
+              3263,
+              8.59
+            ],
+            [
+              3264,
+              8.16
+            ],
+            [
+              3266,
+              7.86
+            ],
+            [
+              3267,
+              7.96
+            ],
+            [
+              3268,
+              7.22
+            ],
+            [
+              3269,
+              6.96
+            ],
+            [
+              3272,
+              7.23
+            ],
+            [
+              3273,
+              4.46
+            ],
+            [
+              3280,
+              7.73
+            ],
+            [
+              3281,
+              7.6
+            ],
+            [
+              3282,
+              7.89
+            ],
+            [
+              3285,
+              7.97
+            ],
+            [
+              3286,
+              7.68
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2016,
+          "train_index_sha256": "e7daab5e93dc91b35c4b2c5ef57e2def14fc23caebfcaf22986f53632436e446",
+          "fit_label_sha256": "f7bbc2ec1dbc86be863261df5ab45eaba82bd9cebb32b997bb442d9a8aa622b0",
+          "historical_only_roster_rows": 16,
+          "label_changes": [
+            [
+              711,
+              4.89
+            ],
+            [
+              951,
+              6.72
+            ],
+            [
+              981,
+              6.19
+            ],
+            [
+              984,
+              6.7
+            ],
+            [
+              985,
+              6.47
+            ],
+            [
+              986,
+              6.29
+            ],
+            [
+              1376,
+              7.195
+            ],
+            [
+              2447,
+              7.85
+            ],
+            [
+              3253,
+              5.96
+            ],
+            [
+              3254,
+              6.4
+            ],
+            [
+              3255,
+              5.25
+            ],
+            [
+              3256,
+              8.24
+            ],
+            [
+              3257,
+              7.93
+            ],
+            [
+              3258,
+              7.33
+            ],
+            [
+              3259,
+              7.85
+            ],
+            [
+              3261,
+              7.83
+            ],
+            [
+              3263,
+              8.59
+            ],
+            [
+              3264,
+              8.16
+            ],
+            [
+              3266,
+              7.86
+            ],
+            [
+              3267,
+              7.96
+            ],
+            [
+              3268,
+              7.22
+            ],
+            [
+              3269,
+              6.96
+            ],
+            [
+              3272,
+              7.23
+            ],
+            [
+              3273,
+              4.46
+            ],
+            [
+              3519,
+              7.96
+            ],
+            [
+              3536,
+              5.96
+            ],
+            [
+              3605,
+              5.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "target_id": "CHEMBL279",
+      "target_name": "Vascular endothelial growth factor receptor 2",
+      "protein_family": "Kinase",
+      "csv": "CHEMBL279_IC50.csv",
+      "csv_sha256": "a2d4be69ee501480a296bf34fcb3b92f656782be11d4fff1721b65320328683b",
+      "endpoint": "IC50",
+      "n_raw_activity_records": 12828,
+      "n_train": 7947,
+      "n_test": 962,
+      "n_test_cliff": 263,
+      "n_prosp_cliff": 88,
+      "train_year_range": [
+        1999,
+        2020
+      ],
+      "test_year_range": [
+        2021,
+        2025
+      ],
+      "test_to_train_median_s_max": 0.45588234066963196,
+      "curation_audit": {
+        "canonical_groups_before_conflict_filter": 9522,
+        "canonical_groups_with_pre_and_post_cutoff_reports": 38,
+        "conflict_dropped_molecules": 612,
+        "eligible_records_after_standardization": 11418,
+        "invalid_pchembl": 118,
+        "missing_smiles": 4,
+        "molecular_weight_above_1000": 5,
+        "post_cutoff_measurements_excluded_from_training_aggregation": 60,
+        "potential_duplicate_not_zero": 1283,
+        "retained_train_molecules_with_post_cutoff_measurements": 28,
+        "test_molecules_dropped_for_train_inchikey14_overlap": 1,
+        "train_labels_changed_by_future_measurements": 0,
+        "train_molecules_dropped_by_future_measurement_conflict": 0,
+        "train_molecules_added_by_future_measurements": 0
+      },
+      "raw_pages": {
+        "raw/CHEMBL279_IC50_offset_0.json": "66d130afaf40f7d8684b09a22b96a7a8c032475c0597de377e2dde17add9a5e3",
+        "raw/CHEMBL279_IC50_offset_1000.json": "e834d0eed738242118951a64b9a0e6979d7af2e0986dc5a1d6bcd95d256a280b",
+        "raw/CHEMBL279_IC50_offset_2000.json": "f1d4a6cb07a0307819f13effce71902bc634f7df29e65efecf5291b581e8dbfa",
+        "raw/CHEMBL279_IC50_offset_3000.json": "405decbfc67c20df826788fda5fd67e56ba6c6d3a3bd04e81440a840fbe94340",
+        "raw/CHEMBL279_IC50_offset_4000.json": "d039db5991663df9627420497761467beae90ded43c07d7e97943939dad3211d",
+        "raw/CHEMBL279_IC50_offset_5000.json": "4b89e28166715947bd04c041fc46ae791c8595b5920261ed02e913bca122ade5",
+        "raw/CHEMBL279_IC50_offset_6000.json": "74bf967d256e9dbfa7fc1cb59ece51ff8535fdec0c17197757ec84f27b46df9b",
+        "raw/CHEMBL279_IC50_offset_7000.json": "b2c42b3882fa8729a75707078fc16b0947510beb7dbde88585a1cd37ffc54356",
+        "raw/CHEMBL279_IC50_offset_8000.json": "dd79e7b29082d57db3ec8340601643ea1d86bf8b4242030bb562cfb48c2b49d7",
+        "raw/CHEMBL279_IC50_offset_9000.json": "12a39dbc4aa81b97bdb42f72a02ce2b9c7015444c385702027f13a31477bc4ce",
+        "raw/CHEMBL279_IC50_offset_10000.json": "1c45a0ef53d264dafba1fa58e1a6bb8dc636ccf98a1fc83db72a231e18be7384",
+        "raw/CHEMBL279_IC50_offset_11000.json": "854dd9b3a86cf34d640aecbe1df0262baeda0ccf77149195647a6687f2e342a0",
+        "raw/CHEMBL279_IC50_offset_12000.json": "912bbe71b04d3f8d0e0bd82ad2f82d15a4cc74f615ff98398f69448df847f7ca"
+      },
+      "test_cliff_fraction": 0.2733887733887734,
+      "prospective_cliff_fraction": 0.09147609147609148,
+      "rejection_reasons": [],
+      "timeoptw_checkpoint_sha256": "3746ff64c4021ac389db87a958b2516a8eb85cb8bec1a1c3c8d28b1afe44655d",
+      "timeoptw_folds": [
+        {
+          "last_training_year": 2007,
+          "train_index_sha256": "0b592ace82fe10afe6b27f7f30d3fb8a6fb538a555f8d3972b3f4bf3adc1c066",
+          "fit_label_sha256": "b452940058d47e9b3aa6f71ae683a8d2cb535c879d3430a948a368e0f9e74d57",
+          "historical_only_roster_rows": 14,
+          "label_changes": [
+            [
+              145,
+              8.52
+            ],
+            [
+              146,
+              7.96
+            ],
+            [
+              147,
+              8.4
+            ],
+            [
+              164,
+              7.72
+            ],
+            [
+              272,
+              7.1
+            ],
+            [
+              295,
+              7.75
+            ],
+            [
+              386,
+              6.4
+            ],
+            [
+              387,
+              7.7
+            ],
+            [
+              388,
+              7.22
+            ],
+            [
+              389,
+              5.84
+            ],
+            [
+              390,
+              7.08
+            ],
+            [
+              481,
+              5.64
+            ],
+            [
+              736,
+              7.66
+            ],
+            [
+              854,
+              6.92
+            ],
+            [
+              1034,
+              6.56
+            ],
+            [
+              1131,
+              7.4
+            ],
+            [
+              1359,
+              7.42
+            ],
+            [
+              1495,
+              8.4
+            ],
+            [
+              1552,
+              8.0
+            ],
+            [
+              1757,
+              6.7
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2012,
+          "train_index_sha256": "2561f9cbcd93d07a52a714793f7b230bdc921f0f022e4bfc3f47df0db2d43c9b",
+          "fit_label_sha256": "ddb6fd5180312b0db17cde8c63682a4151ba0e0793049f4decb1c8e10d0a8390",
+          "historical_only_roster_rows": 52,
+          "label_changes": [
+            [
+              145,
+              8.46
+            ],
+            [
+              147,
+              8.4
+            ],
+            [
+              272,
+              7.1
+            ],
+            [
+              386,
+              6.4
+            ],
+            [
+              387,
+              7.7
+            ],
+            [
+              388,
+              7.22
+            ],
+            [
+              389,
+              5.84
+            ],
+            [
+              481,
+              5.64
+            ],
+            [
+              736,
+              7.66
+            ],
+            [
+              854,
+              6.92
+            ],
+            [
+              1034,
+              6.56
+            ],
+            [
+              1800,
+              8.09
+            ],
+            [
+              2320,
+              7.99
+            ],
+            [
+              2604,
+              7.19
+            ],
+            [
+              2621,
+              6.75
+            ],
+            [
+              2730,
+              4.59
+            ],
+            [
+              2745,
+              7.44
+            ],
+            [
+              2876,
+              6.0
+            ],
+            [
+              2907,
+              6.0
+            ],
+            [
+              2935,
+              6.0
+            ],
+            [
+              2936,
+              6.0
+            ],
+            [
+              2937,
+              6.0
+            ],
+            [
+              2938,
+              6.0
+            ],
+            [
+              2958,
+              6.0
+            ],
+            [
+              2980,
+              6.0
+            ],
+            [
+              2992,
+              6.0
+            ],
+            [
+              2993,
+              6.0
+            ],
+            [
+              2997,
+              6.0
+            ],
+            [
+              3002,
+              6.0
+            ],
+            [
+              3003,
+              6.0
+            ],
+            [
+              3004,
+              6.0
+            ],
+            [
+              3008,
+              6.0
+            ],
+            [
+              3009,
+              6.0
+            ],
+            [
+              3010,
+              6.0
+            ],
+            [
+              3013,
+              6.0
+            ],
+            [
+              3014,
+              6.0
+            ],
+            [
+              3015,
+              6.0
+            ],
+            [
+              3017,
+              6.0
+            ],
+            [
+              3044,
+              6.0
+            ],
+            [
+              3190,
+              7.09
+            ],
+            [
+              3333,
+              8.7
+            ],
+            [
+              3334,
+              8.4
+            ],
+            [
+              3627,
+              7.47
+            ],
+            [
+              3744,
+              8.275
+            ],
+            [
+              3757,
+              8.52
+            ],
+            [
+              3763,
+              8.0
+            ],
+            [
+              3901,
+              8.3
+            ],
+            [
+              3908,
+              7.7
+            ],
+            [
+              3920,
+              8.15
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2015,
+          "train_index_sha256": "c70fcbd056f828fcbc7a8a12af30b1b1a19951ecba3273249e68ec46653e4969",
+          "fit_label_sha256": "25cb725fba6f6fce21086d362fc3789b9c8acd657c57e95259d4c139b3c868e6",
+          "historical_only_roster_rows": 46,
+          "label_changes": [
+            [
+              145,
+              8.46
+            ],
+            [
+              147,
+              8.4
+            ],
+            [
+              272,
+              7.1
+            ],
+            [
+              386,
+              6.4
+            ],
+            [
+              387,
+              7.7
+            ],
+            [
+              388,
+              7.22
+            ],
+            [
+              389,
+              5.84
+            ],
+            [
+              481,
+              5.64
+            ],
+            [
+              854,
+              6.92
+            ],
+            [
+              1034,
+              6.56
+            ],
+            [
+              1800,
+              8.09
+            ],
+            [
+              2213,
+              8.1
+            ],
+            [
+              2320,
+              7.68
+            ],
+            [
+              2604,
+              7.19
+            ],
+            [
+              2621,
+              6.75
+            ],
+            [
+              2730,
+              4.59
+            ],
+            [
+              2745,
+              7.44
+            ],
+            [
+              2876,
+              6.0
+            ],
+            [
+              2907,
+              6.0
+            ],
+            [
+              2935,
+              6.0
+            ],
+            [
+              2936,
+              6.0
+            ],
+            [
+              2937,
+              6.0
+            ],
+            [
+              2938,
+              6.0
+            ],
+            [
+              2958,
+              6.0
+            ],
+            [
+              2980,
+              6.0
+            ],
+            [
+              2992,
+              6.0
+            ],
+            [
+              2993,
+              6.0
+            ],
+            [
+              2997,
+              6.0
+            ],
+            [
+              3002,
+              6.0
+            ],
+            [
+              3003,
+              6.0
+            ],
+            [
+              3004,
+              6.0
+            ],
+            [
+              3008,
+              6.0
+            ],
+            [
+              3009,
+              6.0
+            ],
+            [
+              3010,
+              6.0
+            ],
+            [
+              3013,
+              6.0
+            ],
+            [
+              3014,
+              6.0
+            ],
+            [
+              3015,
+              6.0
+            ],
+            [
+              3017,
+              6.0
+            ],
+            [
+              3044,
+              6.0
+            ],
+            [
+              3190,
+              7.09
+            ],
+            [
+              3333,
+              8.57
+            ],
+            [
+              3334,
+              8.4
+            ],
+            [
+              3627,
+              7.47
+            ],
+            [
+              4389,
+              6.55
+            ],
+            [
+              4505,
+              8.57
+            ],
+            [
+              4560,
+              7.4
+            ],
+            [
+              5057,
+              7.17
+            ],
+            [
+              5063,
+              7.68
+            ],
+            [
+              5094,
+              7.72
+            ],
+            [
+              5483,
+              8.64
+            ],
+            [
+              5625,
+              8.375
+            ],
+            [
+              5626,
+              8.41
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "target_id": "CHEMBL251",
+      "target_name": "Adenosine receptor A2a",
+      "protein_family": "GPCR",
+      "csv": "CHEMBL251_Ki.csv",
+      "csv_sha256": "03257ac19d4415f2e48b6f8a38ef6ee3ff6c841bae42a2dc9a0103feb38714a7",
+      "endpoint": "Ki",
+      "n_raw_activity_records": 6090,
+      "n_train": 4345,
+      "n_test": 557,
+      "n_test_cliff": 198,
+      "n_prosp_cliff": 38,
+      "train_year_range": [
+        1989,
+        2020
+      ],
+      "test_year_range": [
+        2021,
+        2025
+      ],
+      "test_to_train_median_s_max": 0.534246563911438,
+      "curation_audit": {
+        "canonical_groups_before_conflict_filter": 4945,
+        "canonical_groups_with_pre_and_post_cutoff_reports": 20,
+        "conflict_dropped_molecules": 42,
+        "data_validity_comment": 153,
+        "eligible_records_after_standardization": 5298,
+        "invalid_pchembl": 19,
+        "missing_document_year": 23,
+        "molecular_weight_above_1000": 13,
+        "post_cutoff_measurements_excluded_from_training_aggregation": 21,
+        "potential_duplicate_not_zero": 584,
+        "retained_train_molecules_with_post_cutoff_measurements": 17,
+        "test_molecules_dropped_for_train_inchikey14_overlap": 1,
+        "train_labels_changed_by_future_measurements": 0,
+        "train_molecules_dropped_by_future_measurement_conflict": 0,
+        "train_molecules_added_by_future_measurements": 0
+      },
+      "raw_pages": {
+        "raw/CHEMBL251_Ki_offset_0.json": "936e8c59cbf6254c229d1dfdc262088b7e19fa8a0d9dbe48906ee89c79360bdc",
+        "raw/CHEMBL251_Ki_offset_1000.json": "65f686c810cefefe7993fa121d85743ced4edca2d9462605dbcb5939d0d7e2e4",
+        "raw/CHEMBL251_Ki_offset_2000.json": "1dfcc1c3c1c2ff13e017f1513b8f8fea51ae231cece0bc9ea6b4d88f4402dc79",
+        "raw/CHEMBL251_Ki_offset_3000.json": "ee73beca1db1758ce00272b64b228aaa75150854a02c35d7bf25b4b51455196d",
+        "raw/CHEMBL251_Ki_offset_4000.json": "9ba1a80f4b547f9e5ff6b4ebc41460af7b0b9f945a49ff17941aa21cfe32d58d",
+        "raw/CHEMBL251_Ki_offset_5000.json": "690453278e22ed7d6e4e2218c3228d4be170669ce8122ddc7792f5ed1b4a3bc0",
+        "raw/CHEMBL251_Ki_offset_6000.json": "93f52d45a5cf41123d5b55e5c9cb7a98ab2c0da32395689c3e995f479a0a959a",
+        "raw/CHEMBL251_Ki_documents_0.json": "0f8ad2cff13225670f0daaa34d6d9f79ce11878e6257425fd84e5b5cbd4e9b7c"
+      },
+      "test_cliff_fraction": 0.35547576301615796,
+      "prospective_cliff_fraction": 0.06822262118491922,
+      "rejection_reasons": [],
+      "timeoptw_checkpoint_sha256": "922ff48e326cf46fc89be976961d6a37365113ada4463e03182d9d6395e7bf12",
+      "timeoptw_folds": [
+        {
+          "last_training_year": 2007,
+          "train_index_sha256": "ca0c6f8066a09ff5ed8e71a56a5da5bdf697b5bb8ae81c1378cfd6b2ea655ddd",
+          "fit_label_sha256": "d25b799acaa6426e9b69bb9cb82f16ddb768ac11d06fe172ba0bc9a3ebd9d5a1",
+          "historical_only_roster_rows": 9,
+          "label_changes": [
+            [
+              22,
+              5.13
+            ],
+            [
+              27,
+              6.92
+            ],
+            [
+              28,
+              6.33
+            ],
+            [
+              32,
+              8.67
+            ],
+            [
+              116,
+              8.06
+            ],
+            [
+              142,
+              5.2
+            ],
+            [
+              144,
+              5.91
+            ],
+            [
+              147,
+              6.62
+            ],
+            [
+              209,
+              9.1
+            ],
+            [
+              240,
+              7.095
+            ],
+            [
+              344,
+              6.1
+            ],
+            [
+              347,
+              7.22
+            ],
+            [
+              351,
+              9.0
+            ],
+            [
+              473,
+              6.31
+            ],
+            [
+              477,
+              6.05
+            ],
+            [
+              480,
+              6.91
+            ],
+            [
+              521,
+              8.18
+            ],
+            [
+              600,
+              7.91
+            ],
+            [
+              607,
+              8.35
+            ],
+            [
+              610,
+              7.69
+            ],
+            [
+              615,
+              7.46
+            ],
+            [
+              884,
+              4.09
+            ],
+            [
+              1066,
+              5.54
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2009,
+          "train_index_sha256": "86f682105947e212c410580923ffc882517ad3efd822490e62adfb09e61b8b77",
+          "fit_label_sha256": "9ba5a3ec1d391edfd2ac27794693d0236607c49783c8192676cd7841fbf8cdca",
+          "historical_only_roster_rows": 7,
+          "label_changes": [
+            [
+              27,
+              6.92
+            ],
+            [
+              32,
+              8.67
+            ],
+            [
+              116,
+              8.06
+            ],
+            [
+              142,
+              5.2
+            ],
+            [
+              144,
+              5.91
+            ],
+            [
+              147,
+              6.62
+            ],
+            [
+              240,
+              7.095
+            ],
+            [
+              351,
+              9.0
+            ],
+            [
+              473,
+              6.31
+            ],
+            [
+              477,
+              6.05
+            ],
+            [
+              480,
+              6.91
+            ],
+            [
+              521,
+              8.18
+            ],
+            [
+              1070,
+              6.64
+            ],
+            [
+              1754,
+              8.33
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2015,
+          "train_index_sha256": "d3b0f407d7cf262900cf83024605a20b7cef19e5d9a891554562914c84bc756d",
+          "fit_label_sha256": "be7fc3c9ad6b826fe138d7dd946b5425f4ced1746e432d88f83d5528dca34520",
+          "historical_only_roster_rows": 1,
+          "label_changes": [
+            [
+              1070,
+              6.64
+            ],
+            [
+              2640,
+              7.81
+            ],
+            [
+              3189,
+              7.21
+            ],
+            [
+              3190,
+              7.03
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "target_id": "CHEMBL253",
+      "target_name": "Cannabinoid receptor 2",
+      "protein_family": "GPCR",
+      "csv": "CHEMBL253_Ki.csv",
+      "csv_sha256": "09a2a095fddd3ad8c1c2436e015c069ca2d640a2c93140031eaac471b617d982",
+      "endpoint": "Ki",
+      "n_raw_activity_records": 5157,
+      "n_train": 3743,
+      "n_test": 255,
+      "n_test_cliff": 141,
+      "n_prosp_cliff": 36,
+      "train_year_range": [
+        1996,
+        2020
+      ],
+      "test_year_range": [
+        2021,
+        2025
+      ],
+      "test_to_train_median_s_max": 0.591549277305603,
+      "curation_audit": {
+        "canonical_groups_before_conflict_filter": 4042,
+        "canonical_groups_with_pre_and_post_cutoff_reports": 26,
+        "conflict_dropped_molecules": 34,
+        "eligible_records_after_standardization": 4591,
+        "invalid_pchembl": 5,
+        "molecular_weight_above_1000": 1,
+        "post_cutoff_measurements_excluded_from_training_aggregation": 33,
+        "potential_duplicate_not_zero": 560,
+        "retained_train_molecules_with_post_cutoff_measurements": 22,
+        "test_molecules_dropped_for_train_inchikey14_overlap": 10,
+        "train_labels_changed_by_future_measurements": 0,
+        "train_molecules_dropped_by_future_measurement_conflict": 0,
+        "train_molecules_added_by_future_measurements": 0
+      },
+      "raw_pages": {
+        "raw/CHEMBL253_Ki_offset_0.json": "933572de26a123328ae4d4155b15b405584146626e61f965d971e2ac12c5d193",
+        "raw/CHEMBL253_Ki_offset_1000.json": "fce095663038cfc6ae89380283702520e3a4a6467f4a7e299b86251d3b8a5732",
+        "raw/CHEMBL253_Ki_offset_2000.json": "c7cfab7ef790a0a4275970ee42b617729ed8b17e3a60c54aeea5b31dd0625062",
+        "raw/CHEMBL253_Ki_offset_3000.json": "9f2e9b3a6b43172ef2e13b83bf3f7378e6c6b990b129c6e687562fd4c662ff57",
+        "raw/CHEMBL253_Ki_offset_4000.json": "51b4a3586f5f26e8bb822613c02740db42b98743347fc7d29bdfedc3a589848b",
+        "raw/CHEMBL253_Ki_offset_5000.json": "780568c04e06dc9ff1446d7367278a59b969785aa787391bb4311d89b7d47305"
+      },
+      "test_cliff_fraction": 0.5529411764705883,
+      "prospective_cliff_fraction": 0.1411764705882353,
+      "rejection_reasons": [],
+      "timeoptw_checkpoint_sha256": "9b9c5b4198052d1156bb57bb985833ba42695cdf74df2c4ecfbd5a2ead99ab82",
+      "timeoptw_folds": [
+        {
+          "last_training_year": 2008,
+          "train_index_sha256": "f444e42a3a9971abc5258f27659a5e9d82bccf7de31906d3998ed44d112e7f33",
+          "fit_label_sha256": "d91a1b4dd543f6b4f7adaaf34c6f8effd794cff8cf3eeedc328c81dcc6a59f2f",
+          "historical_only_roster_rows": 4,
+          "label_changes": [
+            [
+              14,
+              7.92
+            ],
+            [
+              21,
+              7.71
+            ],
+            [
+              24,
+              8.73
+            ],
+            [
+              27,
+              7.54
+            ],
+            [
+              30,
+              7.7
+            ],
+            [
+              35,
+              7.68
+            ],
+            [
+              43,
+              7.76
+            ],
+            [
+              46,
+              6.96
+            ],
+            [
+              48,
+              8.56
+            ],
+            [
+              134,
+              5.11
+            ],
+            [
+              214,
+              9.0
+            ],
+            [
+              224,
+              7.44
+            ],
+            [
+              239,
+              7.475
+            ],
+            [
+              309,
+              6.75
+            ],
+            [
+              354,
+              7.3
+            ],
+            [
+              483,
+              7.41
+            ],
+            [
+              486,
+              7.28
+            ],
+            [
+              691,
+              9.91
+            ],
+            [
+              694,
+              9.825
+            ],
+            [
+              721,
+              7.69
+            ],
+            [
+              853,
+              8.35
+            ],
+            [
+              854,
+              7.44
+            ],
+            [
+              889,
+              9.57
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2011,
+          "train_index_sha256": "454502198586dca1b86e243cc0251781c59c4ec801f4f38999ec1be182646dfd",
+          "fit_label_sha256": "80cb9f808116eb2293b4967099c6aa108b13417e35e62a0693327efbe5559fc7",
+          "historical_only_roster_rows": 4,
+          "label_changes": [
+            [
+              14,
+              7.92
+            ],
+            [
+              27,
+              7.54
+            ],
+            [
+              43,
+              7.76
+            ],
+            [
+              46,
+              6.96
+            ],
+            [
+              48,
+              8.56
+            ],
+            [
+              239,
+              7.475
+            ],
+            [
+              354,
+              7.3
+            ],
+            [
+              483,
+              7.41
+            ],
+            [
+              486,
+              7.28
+            ],
+            [
+              721,
+              7.69
+            ],
+            [
+              853,
+              8.35
+            ],
+            [
+              854,
+              7.44
+            ],
+            [
+              1552,
+              8.1
+            ],
+            [
+              1574,
+              10.4
+            ],
+            [
+              1594,
+              8.16
+            ],
+            [
+              1602,
+              9.22
+            ],
+            [
+              1628,
+              6.06
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2014,
+          "train_index_sha256": "87e48caecd47e2ab42207006442547775d050e92753292371977fce2c16e6a99",
+          "fit_label_sha256": "64088b8c78b952094328d85c22f58cb1c5e7bd422b77e32479112b17302aad55",
+          "historical_only_roster_rows": 5,
+          "label_changes": [
+            [
+              27,
+              7.54
+            ],
+            [
+              43,
+              7.76
+            ],
+            [
+              46,
+              6.96
+            ],
+            [
+              48,
+              8.56
+            ],
+            [
+              239,
+              7.475
+            ],
+            [
+              309,
+              6.75
+            ],
+            [
+              354,
+              7.3
+            ],
+            [
+              483,
+              7.41
+            ],
+            [
+              486,
+              7.28
+            ],
+            [
+              721,
+              7.69
+            ],
+            [
+              853,
+              8.35
+            ],
+            [
+              1602,
+              9.22
+            ],
+            [
+              1628,
+              6.06
+            ],
+            [
+              2446,
+              7.8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "target_id": "CHEMBL205",
+      "target_name": "Carbonic anhydrase 2",
+      "protein_family": "Metalloenzyme",
+      "csv": "CHEMBL205_Ki.csv",
+      "csv_sha256": "6d81fa07a3980847c221de0d4eb7046128712aec7ec00b70782c89c99776752b",
+      "endpoint": "Ki",
+      "n_raw_activity_records": 11683,
+      "n_train": 5660,
+      "n_test": 1692,
+      "n_test_cliff": 697,
+      "n_prosp_cliff": 214,
+      "train_year_range": [
+        1987,
+        2020
+      ],
+      "test_year_range": [
+        2021,
+        2025
+      ],
+      "test_to_train_median_s_max": 0.5,
+      "curation_audit": {
+        "canonical_groups_before_conflict_filter": 7432,
+        "canonical_groups_with_pre_and_post_cutoff_reports": 36,
+        "conflict_dropped_molecules": 74,
+        "data_validity_comment": 7,
+        "eligible_records_after_standardization": 7791,
+        "heavy_atoms_below_6": 21,
+        "invalid_pchembl": 942,
+        "missing_smiles": 7,
+        "molecular_weight_above_1000": 13,
+        "post_cutoff_measurements_excluded_from_training_aggregation": 43,
+        "potential_duplicate_not_zero": 2902,
+        "retained_train_molecules_with_post_cutoff_measurements": 33,
+        "test_molecules_dropped_for_train_inchikey14_overlap": 6,
+        "train_labels_changed_by_future_measurements": 0,
+        "train_molecules_dropped_by_future_measurement_conflict": 0,
+        "train_molecules_added_by_future_measurements": 0
+      },
+      "raw_pages": {
+        "raw/CHEMBL205_Ki_offset_0.json": "99ae52dc93799ab82ff84ff6d3c441739f0ae430b22b1faf11a1fa170412ed45",
+        "raw/CHEMBL205_Ki_offset_1000.json": "70798af66f30f2f46fc1bc27ff27bfb1aeda0aa17e9744e1a472305f2f0eac12",
+        "raw/CHEMBL205_Ki_offset_2000.json": "99b74e5f845ce8e3147f006c7abf09c0aabb10452db19386686f7a25853aa5d1",
+        "raw/CHEMBL205_Ki_offset_3000.json": "3d1169f74ca936fdd0d60a75de82b587a804db94bb1633a341d105316d61fdc0",
+        "raw/CHEMBL205_Ki_offset_4000.json": "03d2c5d4218fa3b1b4709564500ae15916fd50dcb471492010d17700c0c9352b",
+        "raw/CHEMBL205_Ki_offset_5000.json": "3fc3fd241cd54941856ded0659935217032d661a2a57ef1303e5078002d0f70a",
+        "raw/CHEMBL205_Ki_offset_6000.json": "c30b06a6f9368f14327fd3a1859dc52a70d28242aa01ce360ce2316ac7d62cd0",
+        "raw/CHEMBL205_Ki_offset_7000.json": "f70a62c912b21acd94b6c5a57940868d3059e9cef6046a0a28dea317c642ec29",
+        "raw/CHEMBL205_Ki_offset_8000.json": "058da427d481e000a3a01841d6325c8a08333e6d5d52a5de33c0d6508bc7e895",
+        "raw/CHEMBL205_Ki_offset_9000.json": "e9d4b7ac2334d7c376c3d5a98973670eab488ce3b5e307d384127a14abd7bc67",
+        "raw/CHEMBL205_Ki_offset_10000.json": "375872a775f2a8ff3e993c7e5768e1bfa447414986eebea43c9959b2c776496b",
+        "raw/CHEMBL205_Ki_offset_11000.json": "1da362502df494aa6f0b136b99c786d07fa5cbc2f9e54640c08d93904261667d"
+      },
+      "test_cliff_fraction": 0.4119385342789598,
+      "prospective_cliff_fraction": 0.12647754137115838,
+      "rejection_reasons": [],
+      "timeoptw_checkpoint_sha256": "291ad127ff8181233308a5af7e9365b4a9a8bd9388f858cc74f69fa3a80574d5",
+      "timeoptw_folds": [
+        {
+          "last_training_year": 2004,
+          "train_index_sha256": "b52d329070bd4076f6629f8e2fb76ac41b7456130c81d99f522c057f6cce8f33",
+          "fit_label_sha256": "3314794fd93fd788beb0e4b5437bfcd9770757f95bbc1241bbf434ce71c90dd2",
+          "historical_only_roster_rows": 31,
+          "label_changes": [
+            [
+              101,
+              8.52
+            ],
+            [
+              102,
+              6.5
+            ],
+            [
+              109,
+              6.96
+            ],
+            [
+              138,
+              7.55
+            ],
+            [
+              139,
+              7.12
+            ],
+            [
+              141,
+              7.22
+            ],
+            [
+              143,
+              8.05
+            ],
+            [
+              144,
+              6.62
+            ],
+            [
+              251,
+              8.05
+            ],
+            [
+              252,
+              7.92
+            ],
+            [
+              297,
+              7.95
+            ],
+            [
+              717,
+              8.125
+            ],
+            [
+              721,
+              7.885
+            ],
+            [
+              725,
+              7.495
+            ],
+            [
+              737,
+              6.81
+            ],
+            [
+              965,
+              7.38
+            ],
+            [
+              1068,
+              6.99
+            ],
+            [
+              1111,
+              7.68
+            ],
+            [
+              1127,
+              7.52
+            ],
+            [
+              1271,
+              7.72
+            ],
+            [
+              1273,
+              8.64
+            ],
+            [
+              1285,
+              7.8
+            ],
+            [
+              1286,
+              7.92
+            ],
+            [
+              1304,
+              8.1
+            ],
+            [
+              1314,
+              7.52
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2013,
+          "train_index_sha256": "2dd68b1e9e4a5f43d6e84de32a6395a4cabf13feab24bf18620a3bb9fc6f5d35",
+          "fit_label_sha256": "103912dfa60fb8756f7489fc892f97451d94879902376399c2ae6bf935c08b1d",
+          "historical_only_roster_rows": 18,
+          "label_changes": [
+            [
+              109,
+              6.755
+            ],
+            [
+              252,
+              7.48
+            ],
+            [
+              297,
+              7.85
+            ],
+            [
+              1068,
+              7.11
+            ],
+            [
+              1127,
+              7.41
+            ],
+            [
+              1314,
+              7.52
+            ],
+            [
+              1492,
+              6.855
+            ],
+            [
+              1740,
+              7.32
+            ],
+            [
+              1821,
+              7.73
+            ],
+            [
+              1826,
+              8.1
+            ],
+            [
+              1925,
+              7.62
+            ],
+            [
+              1926,
+              7.49
+            ],
+            [
+              1927,
+              5.27
+            ],
+            [
+              1928,
+              6.8
+            ],
+            [
+              1929,
+              6.85
+            ],
+            [
+              1934,
+              7.42
+            ],
+            [
+              2183,
+              7.02
+            ],
+            [
+              2641,
+              7.27
+            ],
+            [
+              2642,
+              7.96
+            ],
+            [
+              2933,
+              7.1
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2016,
+          "train_index_sha256": "499d94a9f91ac50e564c2b89664886b8c78dc843e68c552be05934dfb18b7f31",
+          "fit_label_sha256": "415e27a3def504ae902977d41488970b457fbdb26d5bcc96766576c7cd706418",
+          "historical_only_roster_rows": 4,
+          "label_changes": [
+            [
+              1314,
+              7.52
+            ],
+            [
+              2933,
+              7.1
+            ],
+            [
+              3080,
+              6.23
+            ],
+            [
+              3356,
+              8.28
+            ],
+            [
+              3363,
+              7.31
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "target_id": "CHEMBL217",
+      "target_name": "D(2) dopamine receptor",
+      "protein_family": "GPCR",
+      "csv": "CHEMBL217_Ki.csv",
+      "csv_sha256": "89df5ab322d52f5712e29d88a848a3c54a548603b76e079b2d700ade0a0f39a1",
+      "endpoint": "Ki",
+      "n_raw_activity_records": 11430,
+      "n_train": 6620,
+      "n_test": 1073,
+      "n_test_cliff": 258,
+      "n_prosp_cliff": 89,
+      "train_year_range": [
+        1988,
+        2020
+      ],
+      "test_year_range": [
+        2021,
+        2025
+      ],
+      "test_to_train_median_s_max": 0.560606062412262,
+      "curation_audit": {
+        "canonical_groups_before_conflict_filter": 7862,
+        "canonical_groups_with_pre_and_post_cutoff_reports": 49,
+        "conflict_dropped_molecules": 164,
+        "eligible_records_after_standardization": 9922,
+        "invalid_pchembl": 29,
+        "missing_document_year": 59,
+        "missing_smiles": 22,
+        "molecular_weight_above_1000": 129,
+        "post_cutoff_measurements_excluded_from_training_aggregation": 68,
+        "potential_duplicate_not_zero": 1269,
+        "retained_train_molecules_with_post_cutoff_measurements": 36,
+        "test_molecules_dropped_for_train_inchikey14_overlap": 5,
+        "train_labels_changed_by_future_measurements": 0,
+        "train_molecules_dropped_by_future_measurement_conflict": 0,
+        "train_molecules_added_by_future_measurements": 0
+      },
+      "raw_pages": {
+        "raw/CHEMBL217_Ki_offset_0.json": "522048e71af57a82808c1db008124d92575a02e10a014f7eb43fe6482032bb23",
+        "raw/CHEMBL217_Ki_offset_1000.json": "a4971e2d623d94390d6c575d34e3ee2c214cc36d14351c8710db5703519a3afd",
+        "raw/CHEMBL217_Ki_offset_2000.json": "124ecdf254bf6a23e1f6b800920e9c23b18bca2529d7c1918a82e07ae03eaab2",
+        "raw/CHEMBL217_Ki_offset_3000.json": "c42f22b50c1f1696a5d73831f5fb198c8b856d20552ad942c22ef0493610275b",
+        "raw/CHEMBL217_Ki_offset_4000.json": "df7a0e5152dcee205f573c4760e5008710caa30680db76db8b0bdf35ab94a1ff",
+        "raw/CHEMBL217_Ki_offset_5000.json": "46367d0ff0fc7d0b706fc460c070cf9ca6f4368dfc2852c8fe48cb4d78bcc27a",
+        "raw/CHEMBL217_Ki_offset_6000.json": "823cbb9df3b4fd15c4afe8d654858dd6af7c8504417a8293aaa87d8eed51dfc6",
+        "raw/CHEMBL217_Ki_offset_7000.json": "063d2a167995a3522b2ae11b96a3fdf3be64b809dcdc8b6cd469c165f133f2a2",
+        "raw/CHEMBL217_Ki_offset_8000.json": "ef6f8665f8f8cbcda16b4eebd71cf2b51b4ab66054123e8d09f36021662b407f",
+        "raw/CHEMBL217_Ki_offset_9000.json": "53dccef41c8d2c4752d244bd0d28668eed58ede98592a908570cec31e15d5c37",
+        "raw/CHEMBL217_Ki_offset_10000.json": "3db88f5d418a8bc9de493852b3dde16efabffbcb62ff271247f9e8651fe75c57",
+        "raw/CHEMBL217_Ki_offset_11000.json": "5268e05d68bd4ab37429b6d91aaf888d4f80f05fa1f9f5473b2a3510d9c27fdb",
+        "raw/CHEMBL217_Ki_documents_0.json": "0f8ad2cff13225670f0daaa34d6d9f79ce11878e6257425fd84e5b5cbd4e9b7c"
+      },
+      "test_cliff_fraction": 0.24044734389561975,
+      "prospective_cliff_fraction": 0.08294501397949673,
+      "rejection_reasons": [],
+      "timeoptw_checkpoint_sha256": "c77947a328ea85a372d61d7a51038abce0bcd5a72981e5525af561335d928260",
+      "timeoptw_folds": [
+        {
+          "last_training_year": 2003,
+          "train_index_sha256": "9fac5ce4d4f679d3ea56d3e177f49ef9300c468c7508b7b0cd8c1e5d6f0ee869",
+          "fit_label_sha256": "beaead3fda929968d3d1c42fff53eddd7a7384e4b0b36e773982128edb68f2e1",
+          "historical_only_roster_rows": 24,
+          "label_changes": [
+            [
+              2,
+              6.05
+            ],
+            [
+              49,
+              8.52
+            ],
+            [
+              187,
+              6.35
+            ],
+            [
+              246,
+              7.9
+            ],
+            [
+              264,
+              7.23
+            ],
+            [
+              320,
+              8.62
+            ],
+            [
+              364,
+              7.9
+            ],
+            [
+              379,
+              8.035
+            ],
+            [
+              482,
+              9.22
+            ],
+            [
+              493,
+              6.54
+            ],
+            [
+              494,
+              6.46
+            ],
+            [
+              495,
+              6.08
+            ],
+            [
+              496,
+              6.35
+            ],
+            [
+              497,
+              5.73
+            ],
+            [
+              498,
+              5.94
+            ],
+            [
+              499,
+              6.33
+            ],
+            [
+              500,
+              5.43
+            ],
+            [
+              501,
+              5.88
+            ],
+            [
+              502,
+              6.03
+            ],
+            [
+              503,
+              6.05
+            ],
+            [
+              504,
+              5.38
+            ],
+            [
+              505,
+              6.3
+            ],
+            [
+              506,
+              5.62
+            ],
+            [
+              507,
+              5.82
+            ],
+            [
+              577,
+              8.0
+            ],
+            [
+              578,
+              9.2
+            ],
+            [
+              679,
+              7.86
+            ],
+            [
+              957,
+              5.89
+            ],
+            [
+              982,
+              7.0
+            ],
+            [
+              1128,
+              7.96
+            ],
+            [
+              1149,
+              5.435
+            ],
+            [
+              1164,
+              7.05
+            ],
+            [
+              1365,
+              7.17
+            ],
+            [
+              1368,
+              6.94
+            ],
+            [
+              1370,
+              6.67
+            ],
+            [
+              1423,
+              7.135
+            ],
+            [
+              1424,
+              7.56
+            ],
+            [
+              1426,
+              7.02
+            ],
+            [
+              1427,
+              7.17
+            ],
+            [
+              1428,
+              6.51
+            ],
+            [
+              1429,
+              6.68
+            ],
+            [
+              1431,
+              6.915
+            ],
+            [
+              1432,
+              6.66
+            ],
+            [
+              1433,
+              6.82
+            ],
+            [
+              1435,
+              6.045
+            ],
+            [
+              1437,
+              6.695
+            ],
+            [
+              1457,
+              5.28
+            ],
+            [
+              1503,
+              7.8
+            ],
+            [
+              1545,
+              7.68
+            ],
+            [
+              1569,
+              7.64
+            ],
+            [
+              1571,
+              7.12
+            ],
+            [
+              1577,
+              7.27
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2011,
+          "train_index_sha256": "c40b4b3d993451d8ba7d2d9aeef94c3c2094c66f3956da92b9fae8eb15832f49",
+          "fit_label_sha256": "9f07db043d2910a2182f84922cd5a22b598f61812757a2c5d6121638666b0068",
+          "historical_only_roster_rows": 21,
+          "label_changes": [
+            [
+              49,
+              8.245
+            ],
+            [
+              320,
+              8.0
+            ],
+            [
+              379,
+              8.035
+            ],
+            [
+              482,
+              9.22
+            ],
+            [
+              577,
+              8.0
+            ],
+            [
+              578,
+              9.2
+            ],
+            [
+              679,
+              7.86
+            ],
+            [
+              982,
+              7.0
+            ],
+            [
+              1423,
+              7.135
+            ],
+            [
+              1424,
+              7.56
+            ],
+            [
+              1426,
+              7.02
+            ],
+            [
+              1427,
+              7.1
+            ],
+            [
+              1428,
+              6.665
+            ],
+            [
+              1431,
+              6.915
+            ],
+            [
+              1432,
+              6.66
+            ],
+            [
+              1433,
+              6.82
+            ],
+            [
+              1435,
+              6.045
+            ],
+            [
+              1437,
+              6.695
+            ],
+            [
+              1457,
+              5.28
+            ],
+            [
+              1577,
+              7.27
+            ],
+            [
+              1699,
+              6.9
+            ],
+            [
+              1761,
+              7.0
+            ],
+            [
+              1765,
+              6.78
+            ],
+            [
+              2322,
+              8.28
+            ],
+            [
+              2323,
+              7.85
+            ],
+            [
+              2324,
+              7.37
+            ],
+            [
+              2325,
+              7.24
+            ],
+            [
+              2326,
+              7.66
+            ],
+            [
+              2328,
+              8.04
+            ],
+            [
+              2329,
+              7.77
+            ],
+            [
+              2330,
+              7.26
+            ],
+            [
+              2331,
+              8.03
+            ],
+            [
+              2332,
+              8.31
+            ],
+            [
+              2341,
+              6.64
+            ],
+            [
+              2342,
+              7.21
+            ],
+            [
+              2344,
+              7.41
+            ],
+            [
+              2351,
+              6.34
+            ],
+            [
+              2494,
+              6.55
+            ],
+            [
+              2605,
+              6.85
+            ],
+            [
+              2860,
+              6.01
+            ],
+            [
+              3001,
+              6.58
+            ],
+            [
+              3201,
+              9.0
+            ],
+            [
+              3249,
+              9.66
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2016,
+          "train_index_sha256": "d5c7e44c187dc489fbb39c6d0dd6c8c73df483a29e5abb96be1c8d4cd02fb04e",
+          "fit_label_sha256": "60253eb62f4293620d56705ef00e687ba2e6d8836be4735fea47ae86585a1992",
+          "historical_only_roster_rows": 13,
+          "label_changes": [
+            [
+              49,
+              8.3
+            ],
+            [
+              982,
+              7.0
+            ],
+            [
+              1428,
+              6.82
+            ],
+            [
+              1699,
+              6.9
+            ],
+            [
+              2860,
+              6.01
+            ],
+            [
+              3324,
+              7.62
+            ],
+            [
+              3325,
+              8.17
+            ],
+            [
+              3326,
+              8.17
+            ],
+            [
+              3498,
+              7.75
+            ],
+            [
+              3596,
+              6.84
+            ],
+            [
+              3600,
+              7.04
+            ],
+            [
+              3602,
+              6.52
+            ],
+            [
+              3603,
+              6.92
+            ],
+            [
+              3997,
+              9.88
+            ],
+            [
+              4115,
+              6.52
+            ],
+            [
+              4117,
+              6.1
+            ],
+            [
+              4594,
+              6.49
+            ],
+            [
+              4749,
+              4.7
+            ],
+            [
+              4750,
+              4.6
+            ],
+            [
+              4751,
+              4.8
+            ],
+            [
+              4753,
+              5.0
+            ],
+            [
+              4755,
+              5.0
+            ],
+            [
+              4756,
+              5.0
+            ],
+            [
+              4757,
+              4.95
+            ],
+            [
+              4759,
+              4.8
+            ],
+            [
+              4760,
+              4.8
+            ],
+            [
+              4761,
+              4.9
+            ],
+            [
+              4762,
+              5.1
+            ],
+            [
+              4765,
+              5.1
+            ],
+            [
+              4766,
+              5.1
+            ],
+            [
+              4767,
+              4.8
+            ],
+            [
+              4768,
+              5.2
+            ],
+            [
+              4785,
+              6.3
+            ],
+            [
+              4786,
+              5.8
+            ],
+            [
+              4787,
+              6.4
+            ],
+            [
+              4788,
+              6.5
+            ],
+            [
+              4789,
+              6.8
+            ],
+            [
+              4790,
+              6.2
+            ],
+            [
+              4791,
+              6.5
+            ],
+            [
+              4794,
+              8.0
+            ],
+            [
+              4795,
+              6.3
+            ],
+            [
+              4796,
+              6.7
+            ],
+            [
+              4798,
+              6.8
+            ],
+            [
+              4800,
+              7.7
+            ],
+            [
+              4801,
+              5.9
+            ],
+            [
+              4802,
+              6.2
+            ],
+            [
+              4803,
+              6.4
+            ],
+            [
+              4807,
+              6.4
+            ],
+            [
+              4808,
+              6.2
+            ],
+            [
+              4809,
+              6.4
+            ],
+            [
+              4810,
+              6.1
+            ],
+            [
+              4811,
+              6.5
+            ],
+            [
+              4812,
+              6.4
+            ],
+            [
+              4813,
+              6.8
+            ],
+            [
+              4814,
+              6.2
+            ],
+            [
+              4815,
+              6.6
+            ],
+            [
+              4816,
+              5.9
+            ],
+            [
+              4823,
+              6.7
+            ],
+            [
+              4825,
+              5.9
+            ],
+            [
+              4826,
+              6.4
+            ],
+            [
+              4827,
+              6.5
+            ],
+            [
+              4828,
+              7.0
+            ],
+            [
+              4829,
+              7.5
+            ],
+            [
+              4831,
+              7.0
+            ],
+            [
+              4832,
+              6.6
+            ],
+            [
+              4833,
+              6.7
+            ],
+            [
+              4834,
+              6.5
+            ],
+            [
+              4835,
+              6.1
+            ],
+            [
+              4836,
+              6.6
+            ],
+            [
+              4838,
+              6.4
+            ],
+            [
+              4840,
+              6.7
+            ],
+            [
+              4918,
+              6.28
+            ],
+            [
+              4925,
+              6.2
+            ],
+            [
+              4926,
+              6.01
+            ],
+            [
+              4927,
+              6.1
+            ],
+            [
+              4929,
+              6.02
+            ],
+            [
+              4930,
+              6.15
+            ],
+            [
+              4940,
+              6.53
+            ],
+            [
+              4943,
+              6.115
+            ],
+            [
+              4948,
+              6.145
+            ],
+            [
+              4950,
+              6.1
+            ],
+            [
+              4952,
+              5.79
+            ],
+            [
+              4977,
+              6.33
+            ],
+            [
+              4979,
+              6.37
+            ],
+            [
+              4995,
+              6.36
+            ],
+            [
+              4997,
+              5.84
+            ],
+            [
+              5058,
+              8.4
+            ],
+            [
+              5060,
+              8.62
+            ],
+            [
+              5071,
+              8.2
+            ],
+            [
+              5083,
+              9.2
+            ],
+            [
+              5084,
+              9.29
+            ],
+            [
+              5102,
+              4.94
+            ],
+            [
+              5109,
+              6.82
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "target_id": "CHEMBL220",
+      "target_name": "Acetylcholinesterase",
+      "protein_family": "Hydrolase",
+      "csv": "CHEMBL220_IC50.csv",
+      "csv_sha256": "1629c7686f39fe2430612824648b0b05fc19459ba96c81dd8b43c000bebd1ef7",
+      "endpoint": "IC50",
+      "n_raw_activity_records": 7720,
+      "n_train": 4388,
+      "n_test": 1159,
+      "n_test_cliff": 294,
+      "n_prosp_cliff": 54,
+      "train_year_range": [
+        1986,
+        2020
+      ],
+      "test_year_range": [
+        2021,
+        2025
+      ],
+      "test_to_train_median_s_max": 0.4395604431629181,
+      "curation_audit": {
+        "canonical_groups_before_conflict_filter": 5636,
+        "canonical_groups_with_pre_and_post_cutoff_reports": 45,
+        "conflict_dropped_molecules": 81,
+        "eligible_records_after_standardization": 6350,
+        "heavy_atoms_below_6": 1,
+        "invalid_pchembl": 527,
+        "missing_document_year": 30,
+        "missing_smiles": 1,
+        "molecular_weight_above_1000": 3,
+        "post_cutoff_measurements_excluded_from_training_aggregation": 73,
+        "potential_duplicate_not_zero": 808,
+        "retained_train_molecules_with_post_cutoff_measurements": 35,
+        "test_molecules_dropped_for_train_inchikey14_overlap": 8,
+        "train_labels_changed_by_future_measurements": 0,
+        "train_molecules_dropped_by_future_measurement_conflict": 0,
+        "train_molecules_added_by_future_measurements": 0
+      },
+      "raw_pages": {
+        "raw/CHEMBL220_IC50_offset_0.json": "890e4eba63d483baf03ee02b4a67a92c43610044c6671682e87a15303f693dea",
+        "raw/CHEMBL220_IC50_offset_1000.json": "a7c00dfc80fd14a0c55a70574fe891df2523c7ac8e60e118841bd3489dec6f07",
+        "raw/CHEMBL220_IC50_offset_2000.json": "def0c56322d116de81783dcaf18291c758be22a9c896773e86f4f2833341cd0a",
+        "raw/CHEMBL220_IC50_offset_3000.json": "f4201ac7a5d1087c99976941e3d2095ac3f0bf6ae81ee5fe112ae2632cdd698e",
+        "raw/CHEMBL220_IC50_offset_4000.json": "748111690a1840dc1c97b89920375e3358b74618044d58db6f319f76ca71f9a7",
+        "raw/CHEMBL220_IC50_offset_5000.json": "b4cb21524cce1ca75dc8441e95f85f60e3b714209af4165bd0452894619c54f3",
+        "raw/CHEMBL220_IC50_offset_6000.json": "39b0b6d700b9890c9bb632b337e611b6374cecd95b80ca31724f90f038f7f6f5",
+        "raw/CHEMBL220_IC50_offset_7000.json": "ad6068b2e4a22f3e602fe166f2fef1d48387f791fbc15a026c22d390ddac5952",
+        "raw/CHEMBL220_IC50_documents_0.json": "0f8ad2cff13225670f0daaa34d6d9f79ce11878e6257425fd84e5b5cbd4e9b7c"
+      },
+      "test_cliff_fraction": 0.25366695427092323,
+      "prospective_cliff_fraction": 0.04659188955996549,
+      "rejection_reasons": [],
+      "timeoptw_checkpoint_sha256": "b29638ba54c23cb0bd4fe88c2fdb61e3e59ecdf3071fdf3d2e086601b6943d9a",
+      "timeoptw_folds": [
+        {
+          "last_training_year": 2008,
+          "train_index_sha256": "f63ae4ef9c2048f9a352b5edf1d8f51f29e471a19471fc61f44721dba3eb679b",
+          "fit_label_sha256": "3c6d250638094ef9466c2e87a45ab4cc67489bdbd68678bfebec20be7aa58052",
+          "historical_only_roster_rows": 11,
+          "label_changes": [
+            [
+              21,
+              4.05
+            ],
+            [
+              47,
+              6.6
+            ],
+            [
+              73,
+              7.7
+            ],
+            [
+              171,
+              7.5
+            ],
+            [
+              201,
+              8.08
+            ],
+            [
+              242,
+              7.925
+            ],
+            [
+              314,
+              6.17
+            ],
+            [
+              347,
+              6.03
+            ],
+            [
+              349,
+              6.85
+            ],
+            [
+              350,
+              8.1
+            ],
+            [
+              404,
+              5.82
+            ],
+            [
+              406,
+              6.16
+            ],
+            [
+              407,
+              5.6
+            ],
+            [
+              444,
+              7.18
+            ],
+            [
+              445,
+              7.41
+            ],
+            [
+              570,
+              4.39
+            ],
+            [
+              761,
+              9.89
+            ],
+            [
+              763,
+              9.64
+            ],
+            [
+              764,
+              9.92
+            ],
+            [
+              805,
+              9.4
+            ],
+            [
+              806,
+              9.47
+            ],
+            [
+              807,
+              9.35
+            ],
+            [
+              808,
+              9.3
+            ],
+            [
+              826,
+              6.02
+            ],
+            [
+              827,
+              8.81
+            ],
+            [
+              943,
+              5.11
+            ],
+            [
+              1009,
+              5.47
+            ],
+            [
+              1038,
+              5.23
+            ],
+            [
+              1087,
+              4.08
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2013,
+          "train_index_sha256": "8446f51f334258ebc0dd2dc03f6f7248b8d66165a0870d8b2bbc22bceb0b0e14",
+          "fit_label_sha256": "d54f66ed12ce8921c41c46c3f829ce6454ca1f648be5bddbf5a98508c4c1a0d9",
+          "historical_only_roster_rows": 5,
+          "label_changes": [
+            [
+              21,
+              4.115
+            ],
+            [
+              350,
+              8.16
+            ],
+            [
+              570,
+              4.39
+            ],
+            [
+              825,
+              4.82
+            ],
+            [
+              1009,
+              5.47
+            ],
+            [
+              1038,
+              5.23
+            ],
+            [
+              1087,
+              4.08
+            ],
+            [
+              1119,
+              8.15
+            ],
+            [
+              1552,
+              5.16
+            ],
+            [
+              1598,
+              4.9
+            ],
+            [
+              1862,
+              6.42
+            ],
+            [
+              1873,
+              7.38
+            ],
+            [
+              1977,
+              5.81
+            ],
+            [
+              2243,
+              6.06
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2016,
+          "train_index_sha256": "e900cff121a495d3634b173e715b9151743320828ccb9bb6733c9a44efb8cc61",
+          "fit_label_sha256": "e4a990d023c342885658825a10e2f9cdbdc40f64940b25db5d44cb4bfae3128f",
+          "historical_only_roster_rows": 3,
+          "label_changes": [
+            [
+              21,
+              4.115
+            ],
+            [
+              570,
+              4.39
+            ],
+            [
+              825,
+              4.82
+            ],
+            [
+              1009,
+              5.47
+            ],
+            [
+              1087,
+              4.08
+            ],
+            [
+              1862,
+              5.945
+            ],
+            [
+              1977,
+              5.81
+            ],
+            [
+              2328,
+              5.85
+            ],
+            [
+              2415,
+              7.02
+            ],
+            [
+              2641,
+              7.8
+            ],
+            [
+              2957,
+              5.83
+            ],
+            [
+              2959,
+              6.39
+            ],
+            [
+              3026,
+              5.24
+            ],
+            [
+              3027,
+              5.4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "target_id": "CHEMBL325",
+      "target_name": "Histone deacetylase 1",
+      "protein_family": "Epigenetic enzyme",
+      "csv": "CHEMBL325_IC50.csv",
+      "csv_sha256": "4f0ecfec997909ad2808a8e6ed8c656f385abaa9d59a7c03546d478261469cab",
+      "endpoint": "IC50",
+      "n_raw_activity_records": 10096,
+      "n_train": 4932,
+      "n_test": 2858,
+      "n_test_cliff": 928,
+      "n_prosp_cliff": 232,
+      "train_year_range": [
+        2001,
+        2020
+      ],
+      "test_year_range": [
+        2021,
+        2025
+      ],
+      "test_to_train_median_s_max": 0.4810126721858978,
+      "curation_audit": {
+        "canonical_groups_before_conflict_filter": 7886,
+        "canonical_groups_with_pre_and_post_cutoff_reports": 88,
+        "conflict_dropped_molecules": 90,
+        "eligible_records_after_standardization": 8633,
+        "invalid_pchembl": 48,
+        "missing_smiles": 8,
+        "molecular_weight_above_1000": 33,
+        "post_cutoff_measurements_excluded_from_training_aggregation": 164,
+        "potential_duplicate_not_zero": 1374,
+        "retained_train_molecules_with_post_cutoff_measurements": 76,
+        "test_molecules_dropped_for_train_inchikey14_overlap": 6,
+        "train_labels_changed_by_future_measurements": 0,
+        "train_molecules_dropped_by_future_measurement_conflict": 0,
+        "train_molecules_added_by_future_measurements": 0
+      },
+      "raw_pages": {
+        "raw/CHEMBL325_IC50_offset_0.json": "309d2d7d49d882c1e4b786f8dd05b63bebf122ccb57253a964b6a24a67bac949",
+        "raw/CHEMBL325_IC50_offset_1000.json": "15f2c6582a35dd8a4b02200c4d4f022d2cd283143fe47d7b115c090547dfc4f6",
+        "raw/CHEMBL325_IC50_offset_2000.json": "6408f646786b62b271cb2ba749c9ba01bebeabc0811ec2f7efddbc92e056e2fd",
+        "raw/CHEMBL325_IC50_offset_3000.json": "5add5637d6af5feea682774566e7e4e918a916f6e31aee08cc2bedeaa3693247",
+        "raw/CHEMBL325_IC50_offset_4000.json": "de407678a58679a55901e399b30f3700e60e2d9455a597771faf707e41a90877",
+        "raw/CHEMBL325_IC50_offset_5000.json": "650499300ab98d0a0c5c57af2f5d1fb56602d2668c21b4ebd0d0f4b8be67a2ab",
+        "raw/CHEMBL325_IC50_offset_6000.json": "71105ceda089c7a9a49cd3d85deebd06d74e0ea12b6db99c5742c7d68c0b8fea",
+        "raw/CHEMBL325_IC50_offset_7000.json": "a3e2bcdecc369d54640ff2528e5ca85456115bd5639808b26117719745a75d56",
+        "raw/CHEMBL325_IC50_offset_8000.json": "16e588337ddb3f2bfb25004e9641d548c053b91faef63928634e84612564c609",
+        "raw/CHEMBL325_IC50_offset_9000.json": "e210de62ebad12aceaef3bf0dc88263ed79542cb478941fede3632584e6572ad",
+        "raw/CHEMBL325_IC50_offset_10000.json": "39186bbb67bcebb815ef4da3063946d39a30760b81a2ff9d4177c55cc25a5097"
+      },
+      "test_cliff_fraction": 0.32470258922323303,
+      "prospective_cliff_fraction": 0.08117564730580826,
+      "rejection_reasons": [],
+      "timeoptw_checkpoint_sha256": "1c0b7f5a90f8a527de63e30e575ae154a6a9cd29f3d814f6a16e4105394f0551",
+      "timeoptw_folds": [
+        {
+          "last_training_year": 2010,
+          "train_index_sha256": "5cac4461ca90e1a6bca15d9c309ee3529c6b0310598d8836639a3f8e4a75d489",
+          "fit_label_sha256": "6b3de0698554ee61d5d8ffdc10435634d6c13dd617114018c004595c32da128a",
+          "historical_only_roster_rows": 10,
+          "label_changes": [
+            [
+              1,
+              7.0
+            ],
+            [
+              4,
+              6.22
+            ],
+            [
+              5,
+              7.22
+            ],
+            [
+              10,
+              7.0
+            ],
+            [
+              14,
+              6.16
+            ],
+            [
+              46,
+              6.0
+            ],
+            [
+              47,
+              6.7
+            ],
+            [
+              49,
+              6.0
+            ],
+            [
+              51,
+              5.4
+            ],
+            [
+              52,
+              5.52
+            ],
+            [
+              57,
+              6.3
+            ],
+            [
+              61,
+              6.0
+            ],
+            [
+              62,
+              7.3
+            ],
+            [
+              63,
+              5.52
+            ],
+            [
+              65,
+              6.7
+            ],
+            [
+              66,
+              5.7
+            ],
+            [
+              69,
+              6.0
+            ],
+            [
+              103,
+              5.52
+            ],
+            [
+              222,
+              7.32
+            ],
+            [
+              239,
+              8.295
+            ],
+            [
+              337,
+              4.7
+            ],
+            [
+              356,
+              6.82
+            ],
+            [
+              402,
+              8.0
+            ],
+            [
+              403,
+              8.05
+            ],
+            [
+              404,
+              8.0
+            ],
+            [
+              405,
+              8.05
+            ],
+            [
+              406,
+              7.89
+            ],
+            [
+              407,
+              8.15
+            ],
+            [
+              408,
+              8.0
+            ],
+            [
+              409,
+              8.0
+            ],
+            [
+              410,
+              7.7
+            ],
+            [
+              411,
+              7.96
+            ],
+            [
+              412,
+              8.1
+            ],
+            [
+              414,
+              7.89
+            ],
+            [
+              448,
+              6.76
+            ],
+            [
+              770,
+              8.3
+            ],
+            [
+              771,
+              5.4
+            ],
+            [
+              802,
+              7.57
+            ],
+            [
+              888,
+              7.0
+            ],
+            [
+              890,
+              7.1
+            ],
+            [
+              891,
+              6.28
+            ],
+            [
+              892,
+              6.77
+            ],
+            [
+              893,
+              7.28
+            ],
+            [
+              895,
+              7.39
+            ],
+            [
+              896,
+              6.8
+            ],
+            [
+              897,
+              6.72
+            ],
+            [
+              899,
+              7.33
+            ],
+            [
+              913,
+              6.39
+            ],
+            [
+              914,
+              6.6
+            ],
+            [
+              918,
+              5.92
+            ],
+            [
+              1059,
+              8.3
+            ],
+            [
+              1068,
+              7.96
+            ],
+            [
+              1150,
+              6.7
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2014,
+          "train_index_sha256": "c0c784eeff82985bc96e14e190096ed554162c0bee63b371934cd6d013c005ad",
+          "fit_label_sha256": "e2e91f04c100f203d3aaeb76aeee0f87d57f1d0a2f241405c7e82d8fffd31d16",
+          "historical_only_roster_rows": 12,
+          "label_changes": [
+            [
+              103,
+              5.52
+            ],
+            [
+              239,
+              8.1
+            ],
+            [
+              402,
+              8.0
+            ],
+            [
+              403,
+              7.725
+            ],
+            [
+              404,
+              8.0
+            ],
+            [
+              405,
+              8.05
+            ],
+            [
+              406,
+              7.89
+            ],
+            [
+              407,
+              8.15
+            ],
+            [
+              408,
+              8.0
+            ],
+            [
+              409,
+              8.0
+            ],
+            [
+              410,
+              7.7
+            ],
+            [
+              411,
+              7.96
+            ],
+            [
+              412,
+              8.1
+            ],
+            [
+              414,
+              7.89
+            ],
+            [
+              770,
+              8.3
+            ],
+            [
+              771,
+              5.4
+            ],
+            [
+              802,
+              7.57
+            ],
+            [
+              896,
+              6.8
+            ],
+            [
+              901,
+              6.62
+            ],
+            [
+              918,
+              5.92
+            ],
+            [
+              1059,
+              8.3
+            ],
+            [
+              1068,
+              7.96
+            ],
+            [
+              1150,
+              6.7
+            ],
+            [
+              1288,
+              7.11
+            ],
+            [
+              1563,
+              6.5
+            ],
+            [
+              1573,
+              6.41
+            ],
+            [
+              1575,
+              6.91
+            ],
+            [
+              1578,
+              7.2
+            ],
+            [
+              1580,
+              4.92
+            ],
+            [
+              1627,
+              7.55
+            ],
+            [
+              1674,
+              7.24
+            ],
+            [
+              1907,
+              5.91
+            ],
+            [
+              1940,
+              7.47
+            ],
+            [
+              1941,
+              7.23
+            ],
+            [
+              1951,
+              6.6
+            ],
+            [
+              1974,
+              7.7
+            ],
+            [
+              1975,
+              6.92
+            ],
+            [
+              1977,
+              8.0
+            ],
+            [
+              1992,
+              6.62
+            ],
+            [
+              1998,
+              6.35
+            ],
+            [
+              2002,
+              6.96
+            ],
+            [
+              2005,
+              7.16
+            ],
+            [
+              2169,
+              6.54
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2017,
+          "train_index_sha256": "cdd3a60a49175723f779c9a4cb75fa50684d82485d0dc0f0fd7c663a7f0df74b",
+          "fit_label_sha256": "49d46adc779d76b474762eedb55a4edb2f6ea63c12f176d72c866b3fc5636af4",
+          "historical_only_roster_rows": 10,
+          "label_changes": [
+            [
+              103,
+              5.52
+            ],
+            [
+              770,
+              8.3
+            ],
+            [
+              771,
+              5.4
+            ],
+            [
+              802,
+              7.57
+            ],
+            [
+              896,
+              6.8
+            ],
+            [
+              901,
+              6.62
+            ],
+            [
+              918,
+              5.92
+            ],
+            [
+              1059,
+              8.3
+            ],
+            [
+              1068,
+              7.96
+            ],
+            [
+              1150,
+              6.7
+            ],
+            [
+              1288,
+              7.11
+            ],
+            [
+              1563,
+              6.5
+            ],
+            [
+              1627,
+              7.55
+            ],
+            [
+              1674,
+              7.33
+            ],
+            [
+              1907,
+              5.91
+            ],
+            [
+              1951,
+              6.6
+            ],
+            [
+              2005,
+              7.16
+            ],
+            [
+              2508,
+              9.0
+            ],
+            [
+              2742,
+              8.4
+            ],
+            [
+              2792,
+              7.38
+            ],
+            [
+              2938,
+              6.57
+            ],
+            [
+              3058,
+              5.62
+            ],
+            [
+              3260,
+              6.02
+            ],
+            [
+              3285,
+              6.78
+            ],
+            [
+              3286,
+              5.99
+            ],
+            [
+              3288,
+              5.54
+            ],
+            [
+              3441,
+              7.69
+            ],
+            [
+              3481,
+              5.05
+            ],
+            [
+              3483,
+              6.1
+            ],
+            [
+              3498,
+              7.5
+            ],
+            [
+              3583,
+              6.95
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "target_id": "CHEMBL284",
+      "target_name": "Dipeptidyl peptidase 4",
+      "protein_family": "Serine protease",
+      "csv": "CHEMBL284_IC50.csv",
+      "csv_sha256": "316cb94f5fd1f25ee44bbd44a049a24e151a4cab6a795e54544709486fe9d346",
+      "endpoint": "IC50",
+      "n_raw_activity_records": 4879,
+      "n_train": 3470,
+      "n_test": 301,
+      "n_test_cliff": 55,
+      "n_prosp_cliff": 27,
+      "train_year_range": [
+        1996,
+        2020
+      ],
+      "test_year_range": [
+        2021,
+        2025
+      ],
+      "test_to_train_median_s_max": 0.4545454680919647,
+      "curation_audit": {
+        "canonical_groups_before_conflict_filter": 3849,
+        "canonical_groups_with_pre_and_post_cutoff_reports": 34,
+        "conflict_dropped_molecules": 71,
+        "eligible_records_after_standardization": 4237,
+        "invalid_pchembl": 206,
+        "missing_smiles": 4,
+        "molecular_weight_above_1000": 1,
+        "post_cutoff_measurements_excluded_from_training_aggregation": 45,
+        "potential_duplicate_not_zero": 431,
+        "retained_train_molecules_with_post_cutoff_measurements": 22,
+        "test_molecules_dropped_for_train_inchikey14_overlap": 7,
+        "train_labels_changed_by_future_measurements": 0,
+        "train_molecules_dropped_by_future_measurement_conflict": 0,
+        "train_molecules_added_by_future_measurements": 0
+      },
+      "raw_pages": {
+        "raw/CHEMBL284_IC50_offset_0.json": "1ff79f8f5b334bdf552fef1faad4e67631152c84983c610111604bd3a0e9874f",
+        "raw/CHEMBL284_IC50_offset_1000.json": "a1137e3274ecc848f32ccd7142704f09d4421725cbc529db526b5a50ee8d4f63",
+        "raw/CHEMBL284_IC50_offset_2000.json": "3fc9651fa7580a01ba651d94eb11b63c04f9097dfaa39524c682abc40571c22f",
+        "raw/CHEMBL284_IC50_offset_3000.json": "7b303811f98c911ee7dd88ab7c42e4ba8c7908b581d3384d9b5cc90740b813ef",
+        "raw/CHEMBL284_IC50_offset_4000.json": "e1315668fa599ac90ab692e5e9e806efade1747f61ffc275fefd8145ec0ce136"
+      },
+      "test_cliff_fraction": 0.18272425249169436,
+      "prospective_cliff_fraction": 0.08970099667774087,
+      "rejection_reasons": [],
+      "timeoptw_checkpoint_sha256": "fd86b786847d6bf76249bef7b0277916e606ff70ef56e1170633dfdaea6e6210",
+      "timeoptw_folds": [
+        {
+          "last_training_year": 2006,
+          "train_index_sha256": "afa0b17247e74a30eee4b584f455eaa70573afb7148b703ac083b788dd34a678",
+          "fit_label_sha256": "bea459ab4daaed6e91190af445664e69e4eeb4733babe58d6e2bb79fd60999df",
+          "historical_only_roster_rows": 8,
+          "label_changes": [
+            [
+              31,
+              7.64
+            ],
+            [
+              61,
+              5.46
+            ],
+            [
+              70,
+              4.82
+            ],
+            [
+              407,
+              6.6
+            ],
+            [
+              499,
+              9.05
+            ],
+            [
+              559,
+              8.54
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2009,
+          "train_index_sha256": "9cdb1c39b76ba057d3ce01c7f1d9454052545c095ef069dc7f23d7de75f91b27",
+          "fit_label_sha256": "f5d7203ad6680f6e6a4ae3e56aea86222b4f1b9ec408b757de5406cc07a118a7",
+          "historical_only_roster_rows": 6,
+          "label_changes": [
+            [
+              43,
+              4.38
+            ],
+            [
+              499,
+              9.05
+            ],
+            [
+              757,
+              8.12
+            ],
+            [
+              820,
+              8.22
+            ],
+            [
+              822,
+              8.52
+            ],
+            [
+              832,
+              9.0
+            ],
+            [
+              1273,
+              7.92
+            ],
+            [
+              1695,
+              8.17
+            ],
+            [
+              1714,
+              7.94
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2012,
+          "train_index_sha256": "58e5097b3f7cbf1cb7e73740b2dfafc05937506fade74c124ea19e6ecf683b5b",
+          "fit_label_sha256": "17e5d4ce84efc7644233c681d194a24b758c7b2d21f57411877763288b4d2b84",
+          "historical_only_roster_rows": 8,
+          "label_changes": [
+            [
+              499,
+              9.05
+            ],
+            [
+              757,
+              8.12
+            ],
+            [
+              820,
+              8.22
+            ],
+            [
+              822,
+              8.52
+            ],
+            [
+              1273,
+              7.92
+            ],
+            [
+              1695,
+              8.17
+            ],
+            [
+              1714,
+              7.94
+            ],
+            [
+              1973,
+              8.4
+            ],
+            [
+              2211,
+              7.47
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "target_id": "CHEMBL260",
+      "target_name": "Mitogen-activated protein kinase 14",
+      "protein_family": "Kinase",
+      "csv": "CHEMBL260_IC50.csv",
+      "csv_sha256": "0dbcd1dbf52fd719636f2899f19defbdd4bde0ce0cd9d7de81cde3471a29421b",
+      "endpoint": "IC50",
+      "n_raw_activity_records": 6219,
+      "n_train": 3947,
+      "n_test": 450,
+      "n_test_cliff": 169,
+      "n_prosp_cliff": 33,
+      "train_year_range": [
+        1998,
+        2020
+      ],
+      "test_year_range": [
+        2021,
+        2025
+      ],
+      "test_to_train_median_s_max": 0.44155845046043396,
+      "curation_audit": {
+        "canonical_groups_before_conflict_filter": 4681,
+        "canonical_groups_with_pre_and_post_cutoff_reports": 17,
+        "conflict_dropped_molecules": 284,
+        "eligible_records_after_standardization": 5544,
+        "invalid_pchembl": 17,
+        "missing_document_year": 28,
+        "missing_smiles": 5,
+        "molecular_weight_above_1000": 5,
+        "post_cutoff_measurements_excluded_from_training_aggregation": 33,
+        "potential_duplicate_not_zero": 620,
+        "retained_train_molecules_with_post_cutoff_measurements": 9,
+        "test_molecules_dropped_for_train_inchikey14_overlap": 0,
+        "train_labels_changed_by_future_measurements": 0,
+        "train_molecules_dropped_by_future_measurement_conflict": 0,
+        "train_molecules_added_by_future_measurements": 0
+      },
+      "raw_pages": {
+        "raw/CHEMBL260_IC50_offset_0.json": "ba963856d767f3858fbb9d91d76a4153ad32858d6cc85848f76201fbdd0196f6",
+        "raw/CHEMBL260_IC50_offset_1000.json": "efb4ca35a0b30395ff662eb882c99c7f3f689ce2fdf5d6c9961c9111b4075a14",
+        "raw/CHEMBL260_IC50_offset_2000.json": "e9373e101a5f09dba2d03ab886062f328e8f03159ce90af3c8aa6597e0dbf65f",
+        "raw/CHEMBL260_IC50_offset_3000.json": "043db22c5810826358e5b395a6e5bae87b955c16fbe1afb18862b38f2294542f",
+        "raw/CHEMBL260_IC50_offset_4000.json": "82bfb3027a419bdc966c48da5c20e086adfd8d6b22ea13dff70644db51f039ab",
+        "raw/CHEMBL260_IC50_offset_5000.json": "0c3431d4c7938cd5ea1c4d19730e83bc370f8b5605bf127c77d6e799303a5f10",
+        "raw/CHEMBL260_IC50_offset_6000.json": "010d2a3684efbb08203c6eb45623366e29b20d41110c71cd33575ac97e5e9fc4",
+        "raw/CHEMBL260_IC50_documents_0.json": "0f8ad2cff13225670f0daaa34d6d9f79ce11878e6257425fd84e5b5cbd4e9b7c"
+      },
+      "test_cliff_fraction": 0.37555555555555553,
+      "prospective_cliff_fraction": 0.07333333333333333,
+      "rejection_reasons": [],
+      "timeoptw_checkpoint_sha256": "b733089fb6a8c3ae06684d76bd649aa165d54c9868ef08be255ed9c3f58871a3",
+      "timeoptw_folds": [
+        {
+          "last_training_year": 2007,
+          "train_index_sha256": "73ffb0dd00e9d4fda2f6698128b551506ede52b1025c061fc753c67a34e4ff9a",
+          "fit_label_sha256": "92b0594676e528e189e8ec0b84b265d798acd82abd08bb6527a2068dda55f505",
+          "historical_only_roster_rows": 9,
+          "label_changes": [
+            [
+              138,
+              7.56
+            ],
+            [
+              161,
+              7.73
+            ],
+            [
+              246,
+              5.36
+            ],
+            [
+              458,
+              7.7
+            ],
+            [
+              554,
+              6.66
+            ],
+            [
+              562,
+              6.09
+            ],
+            [
+              567,
+              6.4
+            ],
+            [
+              575,
+              5.84
+            ],
+            [
+              647,
+              8.36
+            ],
+            [
+              694,
+              7.42
+            ],
+            [
+              710,
+              6.75
+            ],
+            [
+              882,
+              8.7
+            ],
+            [
+              911,
+              5.08
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2010,
+          "train_index_sha256": "3369f200b21d5fb8811e5a4f7238b7a74655f9f2791d7ae2da253f3d1673b8a4",
+          "fit_label_sha256": "d369bc762f1bbbd77c6d59c983559cd0fa88f129ec3d50c6b7293a093a829939",
+          "historical_only_roster_rows": 11,
+          "label_changes": [
+            [
+              246,
+              5.36
+            ],
+            [
+              458,
+              7.7
+            ],
+            [
+              575,
+              5.84
+            ],
+            [
+              911,
+              5.08
+            ],
+            [
+              983,
+              8.62
+            ],
+            [
+              1060,
+              8.46
+            ],
+            [
+              1273,
+              5.37
+            ],
+            [
+              1313,
+              7.7
+            ],
+            [
+              1481,
+              5.6
+            ],
+            [
+              2037,
+              6.77
+            ],
+            [
+              2082,
+              8.15
+            ]
+          ]
+        },
+        {
+          "last_training_year": 2014,
+          "train_index_sha256": "8cc7f7f7a976ba06cb4a7c3c06d3559c46c5f4fcbc3d19febf4a56b9b84893d4",
+          "fit_label_sha256": "c727076bd3eeb486ba6d67dd8abf40086cc3c1278d3b97bad1f3a0fc5d687b92",
+          "historical_only_roster_rows": 4,
+          "label_changes": [
+            [
+              246,
+              5.36
+            ],
+            [
+              983,
+              8.62
+            ],
+            [
+              2037,
+              6.77
+            ],
+            [
+              2082,
+              8.15
+            ],
+            [
+              2136,
+              5.97
+            ],
+            [
+              2138,
+              5.99
+            ],
+            [
+              2141,
+              7.43
+            ],
+            [
+              2480,
+              7.76
+            ],
+            [
+              2863,
+              5.76
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "not_screened_after_selection": [
+    "CHEMBL256",
+    "CHEMBL206",
+    "CHEMBL225",
+    "CHEMBL3105",
+    "CHEMBL1824",
+    "CHEMBL222",
+    "CHEMBL340",
+    "CHEMBL5145"
+  ],
+  "chembl_api": "https://www.ebi.ac.uk/chembl/api/data",
+  "timeoptw_fold_labels": {
+    "source": "Frozen protocol 2 evaluation checkpoints. SHA-256 digests refer to the original prediction checkpoints.",
+    "label_changes": "Pairs of zero-based curated CSV row index and pChEMBL value as of the fold training cutoff.",
+    "fit_label_sha256": "SHA-256 of fold training labels in train index order as little-endian float64.",
+    "train_index_sha256": "SHA-256 of fold training indices in model input order as little-endian int64."
+  }
+}

@@ -17,17 +17,18 @@ MVP_TARGETS: tuple[str, ...] = (
     "CHEMBL237_Ki",   # Kappa opioid receptor (GPCR)
 )
 
+MOLECULEACE_COMMIT = "7e6de0bd2968c56589c580f2a397f01c531ede26"
 GITHUB_RAW_BASE = (
-    "https://raw.githubusercontent.com/molML/MoleculeACE/main/"
+    f"https://raw.githubusercontent.com/molML/MoleculeACE/{MOLECULEACE_COMMIT}/"
     "MoleculeACE/Data/benchmark_data"
 )
 JSDELIVR_RAW_BASE = (
-    "https://cdn.jsdelivr.net/gh/molML/MoleculeACE@main/"
+    f"https://cdn.jsdelivr.net/gh/molML/MoleculeACE@{MOLECULEACE_COMMIT}/"
     "MoleculeACE/Data/benchmark_data"
 )
 GITHUB_API_DIR = (
     "https://api.github.com/repos/molML/MoleculeACE/contents/"
-    "MoleculeACE/Data/benchmark_data"
+    f"MoleculeACE/Data/benchmark_data?ref={MOLECULEACE_COMMIT}"
 )
 
 REQUIRED_COLUMNS = ("smiles", "y", "cliff_mol", "split")
